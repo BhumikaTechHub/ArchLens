@@ -18,14 +18,14 @@ EMBEDDING_MODEL = "nomic-embed-text"
 # LLM_MODEL = "smollm2:360m"
 LLM_MODEL = os.getenv(
     "LLM_MODEL",
-    "qwen2.5-coder:3b"
+    "qwen2.5:1.5b"
 )
 
 COLLECTION_NAME = "archlens_code"
 
 VECTOR_DB_FOLDER = "vector_db"
 
-TOP_K = 8
+TOP_K = 4
 
 ALLOWED_REPOSITORIES = {
     "ecommerce",
@@ -841,7 +841,7 @@ ANSWER:
             "stream": False,
             "options": {
                 "temperature": 0,
-                "num_predict": 350
+                "num_predict": 120
             }
         },
         timeout=300

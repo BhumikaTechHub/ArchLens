@@ -1,0 +1,58 @@
+[
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/test.js",
+    "language": "javascript",
+    "imports": [],
+    "import_details": [],
+    "classes": [],
+    "interfaces": [],
+    "functions": [],
+    "calls": [],
+    "inheritance": [],
+    "implementations": [],
+    "declaration_chunks": [],
+    "error": "node:internal/modules/cjs/loader:1386\n  throw err;\n  ^\n\nError: Cannot find module 'typescript'\nRequire stack:\n- /home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1383:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1192:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Module.require (node:internal/modules/cjs/loader:1463:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Object.<anonymous> (/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js:8:12)\n    at Module._compile (node:internal/modules/cjs/loader:1705:14) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js'\n  ]\n}\n\nNode.js v22.22.1"
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/workflows.not/publish-release.js",
+    "language": "javascript",
+    "imports": [],
+    "import_details": [],
+    "classes": [],
+    "interfaces": [],
+    "functions": [],
+    "calls": [],
+    "inheritance": [],
+    "implementations": [],
+    "declaration_chunks": [],
+    "error": "node:internal/modules/cjs/loader:1386\n  throw err;\n  ^\n\nError: Cannot find module 'typescript'\nRequire stack:\n- /home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1383:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1192:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Module.require (node:internal/modules/cjs/loader:1463:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Object.<anonymous> (/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js:8:12)\n    at Module._compile (node:internal/modules/cjs/loader:1705:14) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js'\n  ]\n}\n\nNode.js v22.22.1"
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/workflows.not/assign-milestones.js",
+    "language": "javascript",
+    "imports": [],
+    "import_details": [],
+    "classes": [],
+    "interfaces": [],
+    "functions": [],
+    "calls": [],
+    "inheritance": [],
+    "implementations": [],
+    "declaration_chunks": [],
+    "error": "node:internal/modules/cjs/loader:1386\n  throw err;\n  ^\n\nError: Cannot find module 'typescript'\nRequire stack:\n- /home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1383:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1192:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Module.require (node:internal/modules/cjs/loader:1463:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Object.<anonymous> (/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js:8:12)\n    at Module._compile (node:internal/modules/cjs/loader:1705:14) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js'\n  ]\n}\n\nNode.js v22.22.1"
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/actions/test-action/index.js",
+    "language": "javascript",
+    "imports": [],
+    "import_details": [],
+    "classes": [],
+    "interfaces": [],
+    "functions": [],
+    "calls": [],
+    "inheritance": [],
+    "implementations": [],
+    "declaration_chunks": [],
+    "error": "node:internal/modules/cjs/loader:1386\n  throw err;\n  ^\n\nError: Cannot find module 'typescript'\nRequire stack:\n- /home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1383:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Module._load (node:internal/modules/cjs/loader:1192:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Module.require (node:internal/modules/cjs/loader:1463:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Object.<anonymous> (/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js:8:12)\n    at Module._compile (node:internal/modules/cjs/loader:1705:14) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/vboxuser/Documents/old archlens/ArchLens-main/analyzer/parsers/typescript_ast_parser.js'\n  ]\n}\n\nNode.js v22.22.1"
+  }
+]

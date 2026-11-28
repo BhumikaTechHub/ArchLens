@@ -1,0 +1,461 @@
+{
+  "nodes": [
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/.mvn/wrapper/MavenWrapperDownloader.java",
+      "type": "file",
+      "language": "java",
+      "label": "MavenWrapperDownloader.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/.mvn/wrapper/MavenWrapperDownloader.java",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/AirbusManagementSpringApplication.java",
+      "type": "file",
+      "language": "java",
+      "label": "AirbusManagementSpringApplication.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/AirbusManagementSpringApplication.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/controller/MainController.java",
+      "type": "file",
+      "language": "java",
+      "label": "MainController.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/controller/MainController.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/controller/JwtAuthenticationController.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtAuthenticationController.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/controller/JwtAuthenticationController.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/service/JwtUserDetailsService.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtUserDetailsService.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/service/JwtUserDetailsService.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/service/ProductServiceImpl.java",
+      "type": "file",
+      "language": "java",
+      "label": "ProductServiceImpl.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/service/ProductServiceImpl.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/service/ProductService.java",
+      "type": "file",
+      "language": "java",
+      "label": "ProductService.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/service/ProductService.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/WebSecurityConfig.java",
+      "type": "file",
+      "language": "java",
+      "label": "WebSecurityConfig.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/WebSecurityConfig.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/JwtTokenUtil.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtTokenUtil.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/JwtTokenUtil.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/JwtAuthenticationEntryPoint.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtAuthenticationEntryPoint.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/JwtAuthenticationEntryPoint.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/JwtRequestFilter.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtRequestFilter.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/config/JwtRequestFilter.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/repository/ProductServiceRepository.java",
+      "type": "file",
+      "language": "java",
+      "label": "ProductServiceRepository.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/repository/ProductServiceRepository.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/exception/ProductAlreadyExistsException.java",
+      "type": "file",
+      "language": "java",
+      "label": "ProductAlreadyExistsException.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/exception/ProductAlreadyExistsException.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/model/Product.java",
+      "type": "file",
+      "language": "java",
+      "label": "Product.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/model/Product.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/model/User.java",
+      "type": "file",
+      "language": "java",
+      "label": "User.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/model/User.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/model/JwtResponse.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtResponse.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/main/java/com/airbus/management/model/JwtResponse.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/test/java/com/airbus/management/AirbusManagementSpringApplicationTests.java",
+      "type": "file",
+      "language": "java",
+      "label": "AirbusManagementSpringApplicationTests.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/test/java/com/airbus/management/AirbusManagementSpringApplicationTests.java",
+      "file_category": "test"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/test/java/com/airbus/management/controller/TestMainController.java",
+      "type": "file",
+      "language": "java",
+      "label": "TestMainController.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/airbus-management-spring/src/test/java/com/airbus/management/controller/TestMainController.java",
+      "file_category": "test"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/karma.conf.js",
+      "type": "file",
+      "language": "javascript",
+      "label": "karma.conf.js",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/karma.conf.js",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/polyfills.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "polyfills.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/polyfills.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/test.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "test.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/test.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/main.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "main.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/main.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/Product.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "Product.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/Product.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/app.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "app.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/app.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/LoginFormClass.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "LoginFormClass.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/LoginFormClass.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/can-activate-guard.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "can-activate-guard.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/can-activate-guard.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/app.module.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "app.module.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/app.module.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/app.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "app.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/app.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/add-product/add-product.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "add-product.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/add-product/add-product.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/add-product/add-product.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "add-product.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/add-product/add-product.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/main-nav/main-nav.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "main-nav.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/main-nav/main-nav.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/main-nav/main-nav.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "main-nav.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/main-nav/main-nav.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-product-by-category/get-product-by-category.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "get-product-by-category.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-product-by-category/get-product-by-category.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-product-by-category/get-product-by-category.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "get-product-by-category.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-product-by-category/get-product-by-category.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/dashboard/dashboard.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "dashboard.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/dashboard/dashboard.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/dashboard/dashboard.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "dashboard.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/dashboard/dashboard.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/update-product/update-product.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "update-product.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/update-product/update-product.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/update-product/update-product.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "update-product.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/update-product/update-product.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/login-page/login-page.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "login-page.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/login-page/login-page.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/login-page/login-page.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "login-page.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/login-page/login-page.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/successful-dialog/successful-dialog.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "successful-dialog.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/successful-dialog/successful-dialog.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/successful-dialog/successful-dialog.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "successful-dialog.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/successful-dialog/successful-dialog.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-all-products/get-all-products.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "get-all-products.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-all-products/get-all-products.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-all-products/get-all-products.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "get-all-products.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/get-all-products/get-all-products.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/un-successful-dialog/un-successful-dialog.component.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "un-successful-dialog.component.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/un-successful-dialog/un-successful-dialog.component.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/un-successful-dialog/un-successful-dialog.component.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "un-successful-dialog.component.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/un-successful-dialog/un-successful-dialog.component.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/authentication-service.service.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "authentication-service.service.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/authentication-service.service.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/product.service.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "product.service.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/product.service.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/authentication-service.service.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "authentication-service.service.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/authentication-service.service.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/shared-service.service.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "shared-service.service.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/shared-service.service.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/router.service.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "router.service.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/router.service.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/product.service.spec.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "product.service.spec.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/product.service.spec.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/shared-service.service.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "shared-service.service.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/shared-service.service.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/router.service.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "router.service.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/app/services/router.service.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/environments/environment.prod.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "environment.prod.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/environments/environment.prod.ts",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/environments/environment.ts",
+      "type": "file",
+      "language": "typescript",
+      "label": "environment.ts",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system/AirbusInventory/src/environments/environment.ts",
+      "file_category": "production"
+    }
+  ],
+  "edges": [],
+  "unresolved_relationships": [],
+  "unresolved_call_details": [],
+  "call_resolution": {
+    "resolved_calls": 0,
+    "unresolved_calls": 0,
+    "unresolved_reasons": {},
+    "method": "Conservative same-file, class-scope, and imported-symbol resolution"
+  }
+}

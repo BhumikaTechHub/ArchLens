@@ -1,0 +1,18 @@
+{
+  "repository_id": "gh_bhumikatechhub_task-manager",
+  "owner": "BhumikaTechHub",
+  "repository_name": "Task-Manager",
+  "source_url": "https://github.com/BhumikaTechHub/Task-Manager.git",
+  "local_path": "imported_repositories/repositories/gh_bhumikatechhub_task-manager",
+  "status": "ready",
+  "commit": "1ad73e946fac1a32fb1d7cf68dfffeeb325a4733",
+  "imported_at": "2026-11-12T11:11:48.497087+00:00",
+  "analyzed_files": 33,
+  "language_counts": {
+    "java": 33
+  },
+  "parse_errors": 33,
+  "chunks": 33,
+  "graph_nodes": 33,
+  "graph_edges": 0
+}

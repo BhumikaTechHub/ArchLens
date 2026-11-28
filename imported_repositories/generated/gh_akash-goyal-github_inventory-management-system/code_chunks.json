@@ -1,0 +1,618 @@
+[
+  {
+    "document": "/*\n * Copyright 2007-present the original author or authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      https://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */\nimport java.net.*;\nimport java.io.*;\nimport java.nio.channels.*;\nimport java.util.Properties;\n\npublic class MavenWrapperDownloader {\n\n    private static final String WRAPPER_VERSION = \"0.5.6\";\n    /**\n     * Default URL to download the maven-wrapper.jar from, if no 'downloadUrl' is provided.\n     */\n    private static final String DEFAULT_DOWNLOAD_URL = \"https://repo.maven.apache.org/maven2/io/takari/maven-wrapper/\"\n        + WRAPPER_VERSION + \"/maven-wrapper-\" + WRAPPER_VERSION + \".jar\";\n\n    /**\n     * Path to the maven-wrapper.properties file, which might contain a downloadUrl property to\n     * use instead of the default one.\n     */\n    private static final String MAVEN_WRAPPER_PROPERTIES_PATH =\n            \".mvn/wrapper/maven-wrapper.properties\";\n\n    /**\n     * Path where the maven-wrapper.jar will be saved to.\n     */\n    private static final String MAVEN_WRAPPER_JAR_PATH =\n            \".mvn/wrapper/maven-wrapper.jar\";\n\n    /**\n     * Name of the property which should be used to override the default download url for the wrapper.\n     */\n    private static final String PROPERTY_NAME_WRAPPER_URL = \"wrapperUrl\";\n\n    public static void main(String args[]) {\n        System.out.println(\"- Downloader started\");\n        File baseDirectory = new File(args[0]);\n        System.out.println(\"- Using base directory: \" + baseDirectory.getAbsolutePath());\n\n        // If the maven-wrapper.properties exists, read it and check if it contains a custom\n        // wrapperUrl parameter.\n        File mavenWrapperPropertyFile = new File(baseDirectory, MAVEN_WRAPPER_PROPERTIES_PATH);\n        String url = DEFAULT_DOWNLOAD_URL;\n        if(mavenWrapperPropertyFile.exists()) {\n            FileInputStream mavenWrapperPropertyFileInputStream = null;\n            try {\n                mavenWrapperPropertyFileInputStream = new FileInputStream(mavenWrapperPropertyFile);\n                Properties mavenWrapperProperties = new Properties();\n                mavenWrapperProperties.load(mavenWrapperPropertyFileInputStream);\n                url = mavenWrapperProperties.getProperty(PROPERTY_NAME_WRAPPER_URL, url);\n            } catch (IOException e) {\n                System.out.println(\"- ERROR loading '\" + MAVEN_WRAPPER_PROPERTIES_PATH + \"'\");\n            } finally {\n                try {\n                    if(mavenWrapperPropertyFileInputStream != null) {\n                        mavenWrapperPropertyFileInputStream.close();\n                    }\n                } catch (IOException e) {\n                    // Ignore ...\n                }\n            }\n        }\n        System.out.println(\"- Downloading from: \" + url);\n\n        File outputFile = new File(baseDirectory.getAbsolutePath(), MAVEN_WRAPPER_JAR_PATH);\n        if(!outputFile.getParentFile().exists()) {\n            if(!outputFile.getParentFile().mkdirs()) {\n                System.out.println(\n                        \"- ERROR creating output directory '\" + outputFile.getParentFile().getAbsolutePath() + \"'\");\n            }\n        }\n        System.out.println(\"- Downloading to: \" + outputFile.getAbsolutePath());\n        try {\n            downloadFileFromURL(url, outputFile);\n            System.out.println(\"Done\");\n            System.exit(0);\n        } catch (Throwable e) {\n            System.out.println(\"- Error downloading\");\n            e.printStackTrace();\n            System.exit(1);\n        }\n    }\n\n    private static void downloadFileFromURL(String urlString, File destination) throws Exception {\n        if (System.getenv(\"MVNW_USERNAME\") != null && System.getenv(\"MVNW_PASSWORD\") != null) {\n            String username = System.getenv(\"MVNW_USERNAME\");\n            char[] password = System.getenv(\"MVNW_PASSWORD\").toCharArray();\n            Authenticator.setDefault(new Authenticator() {\n                @Override\n                protected PasswordAuthentication getPasswordAuthentication() {\n                    return new PasswordAuthentication(username, password);\n                }\n            });\n        }\n        URL website = new URL(urlString);\n        ReadableByteChannel rbc;\n        rbc = Channels.newChannel(website.openStream());\n        FileOutputStream fos = new FileOutputStream(destination);\n        fos.getChannel().transferFrom(rbc, 0, Long.MAX_VALUE);\n        fos.close();\n        rbc.close();\n    }\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/.mvn/wrapper/MavenWrapperDownloader.java",
+      "language": "java",
+      "type": "file",
+      "name": "MavenWrapperDownloader.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class AirbusManagementSpringApplication {\n\n\tpublic static void main(String[] args) {\n\t\tSpringApplication.run(AirbusManagementSpringApplication.class, args);\n\t}\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/AirbusManagementSpringApplication.java",
+      "language": "java",
+      "type": "file",
+      "name": "AirbusManagementSpringApplication.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.controller;\n\nimport java.util.List;\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.web.bind.annotation.CrossOrigin;\nimport org.springframework.web.bind.annotation.DeleteMapping;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestHeader;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\nimport com.airbus.management.exception.ProductAlreadyExistsException;\nimport com.airbus.management.model.Product;\nimport com.airbus.management.service.ProductService;\nimport com.fasterxml.jackson.core.JsonProcessingException;\nimport com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\n@CrossOrigin(origins = \"*\", maxAge = 3600)\n@RestController\n@RequestMapping(\"/airbusManagement\")\npublic class MainController {\n\t\n\t@Autowired\n\tProductService productService;\n\t\n\tObjectMapper objectMapper = new ObjectMapper().configure(SerializationFeature.INDENT_OUTPUT, true);\n\t\n\t@GetMapping(\"/getAllProducts\")\n\tpublic Object getAllProducts(){\n\t\tList<Product> result= productService.getAllProducts();\n\t\treturn result;\n\t}\n\t\n\t@GetMapping(\"/getProductsByCategory/{key}\")\n\tpublic Object getProductsByCategory(@PathVariable(\"key\") String categoryName) throws JsonProcessingException{\n\t\t\n\t\tList<Product> result= productService.getProductsByCategory(categoryName);\n\t\tString listToJson = objectMapper.writeValueAsString(result);\n\t\treturn listToJson;\n\t}\n\n\t@PostMapping(\"/addProduct\")\n\tpublic boolean addProduct(@RequestBody Product producDetails) throws JsonProcessingException, ProductAlreadyExistsException{\n\t\t\n\t\tboolean response = productService.addProduct(producDetails);\n\t\treturn response;\n\t}\n\t\n\t@PostMapping(\"updateProduct/{productId}\")  \n    public boolean updateProduct(@RequestBody Product productDetails,@PathVariable(\"productId\") String productId) {  \n        boolean result= productService.updateProduct(productDetails, productId);  \n        return result;  \n    }  \n\t\n\t@DeleteMapping(\"deleteProduct/{productId}\")  \n    public boolean deleteProduct(@PathVariable(\"productId\") String productId) {  \n        boolean result= productService.deleteProduct(productId);  \n        return result;  \n    } \n\t\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/controller/MainController.java",
+      "language": "java",
+      "type": "file",
+      "name": "MainController.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.controller;\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.authentication.BadCredentialsException;\nimport org.springframework.security.authentication.DisabledException;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.web.bind.annotation.CrossOrigin;\nimport org.springframework.web.bind.annotation.RequestBody;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestMethod;\nimport org.springframework.web.bind.annotation.RestController;\n\nimport com.airbus.management.config.JwtTokenUtil;\nimport com.airbus.management.model.JwtResponse;\nimport com.airbus.management.model.User;\nimport com.airbus.management.service.JwtUserDetailsService;\n\n@CrossOrigin(origins = \"*\", maxAge = 3600)\n@RestController\n@RequestMapping(\"/airbusManagement/JWT\")\npublic class JwtAuthenticationController {\n\t\n\t@Autowired\n\tprivate AuthenticationManager authenticationManager;\n\n\t@Autowired\n\tprivate JwtTokenUtil jwtTokenUtil;\n\n\t@Autowired\n\tprivate JwtUserDetailsService userDetailsService;\n\n\t@RequestMapping(value = \"/authenticateUser\", method = RequestMethod.POST)\n\tpublic ResponseEntity<?> createAuthenticationToken(@RequestBody User authenticationRequest) throws Exception {\n\n\t\tauthenticate(authenticationRequest.getUsername(), authenticationRequest.getPassword());\n\n\t\tfinal UserDetails userDetails = userDetailsService\n\t\t\t\t.loadUserByUsername(authenticationRequest.getUsername());\n\n\t\tfinal String token = jwtTokenUtil.generateToken(userDetails);\n\t\treturn ResponseEntity.ok(new JwtResponse(token));\n\t}\n\t\n\tprivate void authenticate(String username, String password) throws Exception {\n\t\ttry {\n\t\t\tauthenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));\n\t\t} catch (DisabledException e) {\n\t\t\tthrow new Exception(\"USER_DISABLED\", e);\n\t\t} catch (BadCredentialsException e) {\n\t\t\tthrow new Exception(\"INVALID_CREDENTIALS\", e);\n\t\t}\n\t}\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/controller/JwtAuthenticationController.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtAuthenticationController.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.service;\n\nimport java.util.ArrayList;\n\nimport org.apache.commons.lang3.StringUtils;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.security.core.userdetails.User;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.core.userdetails.UserDetailsService;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.stereotype.Service;\n\nimport com.airbus.management.repository.ProductServiceRepository;\n\n@Service\npublic class JwtUserDetailsService implements UserDetailsService {\n\t\n\n\t@Autowired\n\tProductServiceRepository productServiceRepository;\n\t\n\n\t@Override\n\tpublic UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {\n\t\t// TODO Auto-generated method stub\n\t\t\n\t\t\tString response= productServiceRepository.fetchPasswordForUserName(username);\n\t\t\n\t\t\tSystem.out.println(response);\n\t\tif (!response.equals(\"\")) {\n\t\t\treturn new User(username,response,\n\t\t\t\t\tnew ArrayList<>());\n\t\t} else {\n\t\t\tthrow new UsernameNotFoundException(\"User not found with username: \" + username);\n\t\t}\n\t}\n\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/service/JwtUserDetailsService.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtUserDetailsService.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.service;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.stereotype.Repository;\n\nimport com.airbus.management.exception.ProductAlreadyExistsException;\nimport com.airbus.management.model.Product;\nimport com.airbus.management.repository.ProductServiceRepository;\n\n@Repository\npublic class ProductServiceImpl implements ProductService {\n\n\t@Autowired\n\tProductServiceRepository productServiceRepository;\n\t\n\t@Override\n\tpublic List<Product> getAllProducts() {\n\t\t// TODO Auto-generated method stub\n\t\t\n\t\tList<Product> result=new ArrayList<>();\n\t\t\n\t\ttry {\n\t\t\tresult= productServiceRepository.getAllProducts();\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\te.printStackTrace();\n\t\t}\n\t\treturn result;\n\t\t\n\t}\n\n\t@Override\n\tpublic List<Product> getProductsByCategory(String categoryName) {\n\t\t// TODO Auto-generated method stub\n\t\tList<Product> result=new ArrayList<>();\n\t\t\n\t\ttry {\n\t\t\tresult= productServiceRepository.getProductsByCategory(categoryName);\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\te.printStackTrace();\n\t\t}\n\t\treturn result;\n\t}\n\n\t@Override\n\tpublic boolean addProduct(Product productDetails) throws ProductAlreadyExistsException {\n\t\t// TODO Auto-generated method stub\n\t\tboolean result;\n\t\t\n\t\ttry {\n\t\t\tproductServiceRepository.addProduct(productDetails);\n\t\t\tresult=true;\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\te.printStackTrace();\n\t\t\tresult=false;\n\t\t\tthrow new ProductAlreadyExistsException(\"Product Already Exists!\");\n\t\t}\n\t\t\n\t\treturn result;\n\t}\n\n\t@Override\n\tpublic boolean updateProduct(Product productDetails, String productId) {\n\t\t// TODO Auto-generated method stub\n\t\t\n\t\tint result;\n\t\t\n\t\ttry {\n\t\t\tresult=productServiceRepository.updateProduct(productDetails,productId);\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\te.printStackTrace();\n\t\t\tresult=0;\n\t\t}\n\t\t\n\t\tif(result==0)\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\treturn true;\n\t}\n\n\t@Override\n\tpublic boolean deleteProduct(String productId) {\n\t\t// TODO Auto-generated method stub\n\t\tint result;\n\t\t\n\t\ttry {\n\t\t\tresult=productServiceRepository.deleteProduct(productId);\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\te.printStackTrace();\n\t\t\tresult=0;\n\t\t}\n\t\t\n\t\tif(result==0)\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\treturn true;\n\t}\n\t\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/service/ProductServiceImpl.java",
+      "language": "java",
+      "type": "file",
+      "name": "ProductServiceImpl.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.service;\n\nimport java.util.List;\n\nimport com.airbus.management.exception.ProductAlreadyExistsException;\nimport com.airbus.management.model.Product;\n\npublic interface ProductService {\n\t\n\tpublic List<Product> getAllProducts();\n\tpublic List<Product> getProductsByCategory(String categoryName);\n\tpublic boolean addProduct(Product productDetails) throws ProductAlreadyExistsException;\n\tpublic boolean updateProduct(Product productDetails,String productId);\n\tpublic boolean deleteProduct(String productId);\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/service/ProductService.java",
+      "language": "java",
+      "type": "file",
+      "name": "ProductService.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.config;\n\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;\nimport org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;\nimport org.springframework.security.config.annotation.web.builders.HttpSecurity;\nimport org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;\nimport org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;\nimport org.springframework.security.config.http.SessionCreationPolicy;\nimport org.springframework.security.core.userdetails.UserDetailsService;\nimport org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;\n\n\n@Configuration\n@EnableWebSecurity\n@EnableGlobalMethodSecurity(prePostEnabled = true)\npublic class WebSecurityConfig extends WebSecurityConfigurerAdapter {\n\n\t@Autowired\n\tprivate JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;\n\n\t@Autowired\n\tprivate UserDetailsService jwtUserDetailsService;\n\n\t@Autowired\n\tprivate JwtRequestFilter jwtRequestFilter;\n\n\t@Autowired\n\tpublic void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {\n\t\t// configure AuthenticationManager so that it knows from where to load\n\t\t// user for matching credentials\n\t\t// Use BCryptPasswordEncoder\n\t\tauth.userDetailsService(jwtUserDetailsService).passwordEncoder(passwordEncoder());\n\t}\n\n\t@Bean\n\tpublic PasswordEncoder passwordEncoder() {\n\t\treturn new BCryptPasswordEncoder();\n\t}\n\n\t@Bean\n\t@Override\n\tpublic AuthenticationManager authenticationManagerBean() throws Exception {\n\t\treturn super.authenticationManagerBean();\n\t}\n\n\t@Override\n\tprotected void configure(HttpSecurity httpSecurity) throws Exception {\n\t\t// We don't need CSRF for this example\n\t\thttpSecurity.cors().and().csrf().disable()\n\t\t\t\t// dont authenticate this particular request\n\t\t\t\t.authorizeRequests().antMatchers(\"/airbusManagement/JWT/authenticateUser\").permitAll().\n\t\t\t\t// all other requests need to be authenticated\n\t\t\t\tanyRequest().authenticated().and().\n\t\t\t\t// make sure we use stateless session; session won't be used to\n\t\t\t\t// store user's state.\n\t\t\t\texceptionHandling().authenticationEntryPoint(jwtAuthenticationEntryPoint).and().sessionManagement()\n\t\t\t\t.sessionCreationPolicy(SessionCreationPolicy.STATELESS);\n\n\t\t// Add a filter to validate the tokens with every request\n\t\thttpSecurity.addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);\n\t}\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/config/WebSecurityConfig.java",
+      "language": "java",
+      "type": "file",
+      "name": "WebSecurityConfig.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.config;\n\nimport java.io.Serializable;\nimport java.util.Date;\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.function.Function;\n\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.stereotype.Component;\n\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.SignatureAlgorithm;\n\n@Component\npublic class JwtTokenUtil implements Serializable {\n\tprivate static final long serialVersionUID = -2550185165626007488L;\n\n\tpublic static final long JWT_TOKEN_VALIDITY = 5 * 60 * 60;\n\n\t@Value(\"${jwt.secret}\")\n\tprivate String secret;\n\n\t//retrieve username from jwt token\n\tpublic String getUsernameFromToken(String token) {\n\t\treturn getClaimFromToken(token, Claims::getSubject);\n\t}\n\n\t//retrieve expiration date from jwt token\n\tpublic Date getExpirationDateFromToken(String token) {\n\t\treturn getClaimFromToken(token, Claims::getExpiration);\n\t}\n\n\tpublic <T> T getClaimFromToken(String token, Function<Claims, T> claimsResolver) {\n\t\tfinal Claims claims = getAllClaimsFromToken(token);\n\t\treturn claimsResolver.apply(claims);\n\t}\n    //for retrieveing any information from token we will need the secret key\n\tprivate Claims getAllClaimsFromToken(String token) {\n\t\treturn Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody();\n\t}\n\n\t//check if the token has expired\n\tprivate Boolean isTokenExpired(String token) {\n\t\tfinal Date expiration = getExpirationDateFromToken(token);\n\t\treturn expiration.before(new Date());\n\t}\n\n\t//generate token for user\n\tpublic String generateToken(UserDetails userDetails) {\n\t\tMap<String, Object> claims = new HashMap<>();\n\t\treturn doGenerateToken(claims, userDetails.getUsername());\n\t}\n\n\t//while creating the token -\n\t//1. Define  claims of the token, like Issuer, Expiration, Subject, and the ID\n\t//2. Sign the JWT using the HS512 algorithm and secret key.\n\t//3. According to JWS Compact Serialization(https://tools.ietf.org/html/draft-ietf-jose-json-web-signature-41#section-3.1)\n\t//   compaction of the JWT to a URL-safe string \n\tprivate String doGenerateToken(Map<String, Object> claims, String subject) {\n\n\t\treturn Jwts.builder().setClaims(claims).setSubject(subject).setIssuedAt(new Date(System.currentTimeMillis()))\n\t\t\t\t.setExpiration(new Date(System.currentTimeMillis() + JWT_TOKEN_VALIDITY * 1000))\n\t\t\t\t.signWith(SignatureAlgorithm.HS512, secret).compact();\n\t}\n\n\t//validate token\n\tpublic Boolean validateToken(String token, UserDetails userDetails) {\n\t\tfinal String username = getUsernameFromToken(token);\n\t\treturn (username.equals(userDetails.getUsername()) && !isTokenExpired(token));\n\t}\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/config/JwtTokenUtil.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtTokenUtil.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.config;\n\nimport java.io.IOException;\nimport java.io.Serializable;\n\nimport javax.servlet.http.HttpServletRequest;\nimport javax.servlet.http.HttpServletResponse;\n\nimport org.springframework.security.core.AuthenticationException;\nimport org.springframework.security.web.AuthenticationEntryPoint;\nimport org.springframework.stereotype.Component;\n\n@Component\npublic class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint, Serializable {\n\n\tprivate static final long serialVersionUID = -7858869558953243875L;\n\n\t@Override\n\tpublic void commence(HttpServletRequest request, HttpServletResponse response,\n\t\t\tAuthenticationException authException) throws IOException {\n\n\t\tresponse.sendError(HttpServletResponse.SC_UNAUTHORIZED, \"Unauthorized\");\n\t}\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/config/JwtAuthenticationEntryPoint.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtAuthenticationEntryPoint.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.config;\n\nimport java.io.IOException;\n\nimport javax.servlet.FilterChain;\nimport javax.servlet.ServletException;\nimport javax.servlet.http.HttpServletRequest;\nimport javax.servlet.http.HttpServletResponse;\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.web.authentication.WebAuthenticationDetailsSource;\nimport org.springframework.stereotype.Component;\nimport org.springframework.web.bind.annotation.CrossOrigin;\nimport org.springframework.web.filter.OncePerRequestFilter;\n\nimport com.airbus.management.service.JwtUserDetailsService;\n\nimport io.jsonwebtoken.ExpiredJwtException;\n\n@Component\npublic class JwtRequestFilter extends OncePerRequestFilter {\n\n\t@Autowired\n\tprivate JwtUserDetailsService jwtUserDetailsService;\n\n\t@Autowired\n\tprivate JwtTokenUtil jwtTokenUtil;\n\n\t@Override\n\tprotected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)\n\t\t\tthrows ServletException, IOException {\n\n\t\tfinal String requestTokenHeader = request.getHeader(\"Authorization\");\n\n\t\tString username = null;\n\t\tString jwtToken = null;\n\t\t// JWT Token is in the form \"Bearer token\". Remove Bearer word and get\n\t\t// only the Token\n\t\tif (requestTokenHeader != null && requestTokenHeader.startsWith(\"Bearer \")) {\n\t\t\tjwtToken = requestTokenHeader.substring(7);\n\t\t\ttry {\n\t\t\t\tusername = jwtTokenUtil.getUsernameFromToken(jwtToken);\n\t\t\t} catch (IllegalArgumentException e) {\n\t\t\t\tSystem.out.println(\"Unable to get JWT Token\");\n\t\t\t} catch (ExpiredJwtException e) {\n\t\t\t\tSystem.out.println(\"JWT Token has expired\");\n\t\t\t}\n\t\t} else {\n\t\t\t\n\t\t\tSystem.out.println(requestTokenHeader);\n\t\t\tlogger.warn(\"JWT Token does not begin with Bearer String\");\n\t\t}\n\n\t\t// Once we get the token validate it.\n\t\tif (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {\n\n\t\t\tUserDetails userDetails = this.jwtUserDetailsService.loadUserByUsername(username);\n\n\t\t\t// if token is valid configure Spring Security to manually set\n\t\t\t// authentication\n\t\t\tif (jwtTokenUtil.validateToken(jwtToken, userDetails)) {\n\n\t\t\t\tUsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(\n\t\t\t\t\t\tuserDetails, null, userDetails.getAuthorities());\n\t\t\t\tusernamePasswordAuthenticationToken\n\t\t\t\t\t\t.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));\n\t\t\t\t// After setting the Authentication in the context, we specify\n\t\t\t\t// that the current user is authenticated. So it passes the\n\t\t\t\t// Spring Security Configurations successfully.\n\t\t\t\tSecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);\n\t\t\t}\n\t\t}\n\t\tchain.doFilter(request, response);\n\t}\n\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/config/JwtRequestFilter.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtRequestFilter.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.repository;\n\nimport java.sql.PreparedStatement;\nimport java.sql.ResultSet;\nimport java.sql.SQLException;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.jdbc.core.BatchPreparedStatementSetter;\nimport org.springframework.jdbc.core.JdbcTemplate;\nimport org.springframework.jdbc.core.RowMapper;\nimport org.springframework.stereotype.Repository;\n\nimport com.airbus.management.model.Product;\n\n@Repository\npublic class ProductServiceRepository {\n\n\t@Autowired\n\tprivate JdbcTemplate jdbcTemplate;\n\t\n\t\n\tpublic List<Product> getAllProducts() {\n\t\t\n\t\t\n\t\tList<Product> productList=new ArrayList<>();\n\t\t\n\t\t productList=jdbcTemplate.query(\"SELECT *from Product\", new RowMapper<Product>(){  \n\t\t\t   \n\t\t\t@Override\n\t\t\tpublic Product mapRow(ResultSet rs, int rowNum) throws SQLException {\n\t\t\t\t// TODO Auto-generated method stub\n\t\t\t\t\t\t\t\t\t\n\t\t\t\tProduct product=new Product();\n\t\t\t\tproduct.setProductId(rs.getString(\"productId\"));\n\t\t\t\tproduct.setProductName(rs.getString(\"productName\"));\n\t\t\t\tproduct.setProductDescription(rs.getString(\"productDescription\"));\n\t\t\t\tproduct.setProductCategory(rs.getString(\"productCategory\"));\n\t\t\t\tproduct.setUnits(rs.getInt(\"units\"));\n\t\t\t\t\n\t\t\t\t\n\t\t\t\treturn product;\n\t\t\t}  \n\t\t    }); \n\t\t \n\t\treturn productList;\n\t\t}\n\t\n\tpublic List<Product> getProductsByCategory(String categoryName) {\n\t\t\n\t\tList<Product> productList=new ArrayList<>();\n\t\t\n\t\t productList=jdbcTemplate.query(\"SELECT *from Product where lower(productCategory)='\"+categoryName.toLowerCase()+\"'\", new RowMapper<Product>(){  \n\t\t\t   \n\t\t\t@Override\n\t\t\tpublic Product mapRow(ResultSet rs, int rowNum) throws SQLException {\n\t\t\t\t// TODO Auto-generated method stub\n\t\t\t\t\t\t\t\t\t\n\t\t\t\tProduct product=new Product();\n\t\t\t\tproduct.setProductId(rs.getString(\"productId\"));\n\t\t\t\tproduct.setProductName(rs.getString(\"productName\"));\n\t\t\t\tproduct.setProductDescription(rs.getString(\"productDescription\"));\n\t\t\t\tproduct.setProductCategory(rs.getString(\"productCategory\"));\n\t\t\t\tproduct.setUnits(rs.getInt(\"units\"));\n\t\t\t\t\n\t\t\t\t\n\t\t\t\treturn product;\n\t\t\t}  \n\t\t    }); \n\t\treturn productList;\n\t\t}\n\t\n\t\n\tpublic void addProduct(Product productDetails) {\n\t\t\n\t\t String INSERT_STATEMENT = \"INSERT INTO Product(productId,productName,productDescription,productCategory, units) VALUES (?,?,?,?,?)\" ;\n\n\t\t\tjdbcTemplate.batchUpdate(INSERT_STATEMENT, new BatchPreparedStatementSetter() {\n\t\t\t\t\n\t\t\t\t@Override\n\t\t\t\tpublic void setValues(PreparedStatement ps, int i) throws SQLException {\n\t\t\t\t\t// TODO Auto-generated method stub\n\t\t\t\t\tps.setString(1,productDetails.getProductId());\n\t\t\t\t\tps.setString(2, productDetails.getProductName());\n\t\t\t\t\tps.setString(3, productDetails.getProductDescription());\n\t\t\t\t\tps.setString(4, productDetails.getProductCategory());\n\t\t\t\t\tps.setInt(5, productDetails.getUnits());\n\t\t\t\t}\n\t\t\t\t\n\t\t\t\t@Override\n\t\t\t\tpublic int getBatchSize() {\n\t\t\t\t\t// TODO Auto-generated method stub\n\t\t\t\t\treturn 1;\n\t\t\t\t}\n\t\t\t});\n\t}\n\t\n\tpublic int updateProduct(Product productDetails, String productId) {\n\t\t\n\t\tString query=\"UPDATE Product set productName='\"+productDetails.getProductName()+\"',productDescription='\"+productDetails.getProductDescription()+\"',productCategory='\"+productDetails.getProductCategory()+\"',units='\"+productDetails.getUnits()+\"' where productId='\"+productId+\"' \";  \n\t\t\t    return jdbcTemplate.update(query);  \n\t}\n\t\n\tpublic int deleteProduct(String productId){  \n\t    String query=\"delete from product where productId='\"+productId+\"' \";  \n\t    return jdbcTemplate.update(query);  \n\t}  \n\t\n\tpublic String fetchPasswordForUserName(String userName) {\n\t\t\n\t\tString result=\"\";\n\t\t\n\t\tString query=\"SELECT password from User where username='\"+ userName+\"'\";\n\t\t\n\t\tresult= jdbcTemplate.queryForObject(query,String.class);\n\t\t\n\t\treturn result;\n\t}\n\t\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/repository/ProductServiceRepository.java",
+      "language": "java",
+      "type": "file",
+      "name": "ProductServiceRepository.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.exception;\n\npublic class ProductAlreadyExistsException extends Exception{\n\t\n\tprivate static final long serialVersionUID = 1L;\n\n\tpublic ProductAlreadyExistsException(String message) {\n\t\tsuper(message);\n\t}\n\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/exception/ProductAlreadyExistsException.java",
+      "language": "java",
+      "type": "file",
+      "name": "ProductAlreadyExistsException.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.model;\n\npublic class Product {\n\t\n\tprivate String productId;\n\tprivate String productName;\n\tprivate String productDescription;\n\tprivate String productCategory;\n\tprivate int units;\n\t\n\t\n\tpublic Product() {\n\t\tsuper();\n\t}\n\n\n\tpublic Product(String productId, String productName, String productDescription, String productCategory, int units) {\n\t\tsuper();\n\t\tthis.productId = productId;\n\t\tthis.productName = productName;\n\t\tthis.productDescription = productDescription;\n\t\tthis.productCategory = productCategory;\n\t\tthis.units = units;\n\t}\n\n\n\tpublic String getProductId() {\n\t\treturn productId;\n\t}\n\n\n\tpublic void setProductId(String productId) {\n\t\tthis.productId = productId;\n\t}\n\n\n\tpublic String getProductName() {\n\t\treturn productName;\n\t}\n\n\n\tpublic void setProductName(String productName) {\n\t\tthis.productName = productName;\n\t}\n\n\n\tpublic String getProductDescription() {\n\t\treturn productDescription;\n\t}\n\n\n\tpublic void setProductDescription(String productDescription) {\n\t\tthis.productDescription = productDescription;\n\t}\n\n\n\tpublic String getProductCategory() {\n\t\treturn productCategory;\n\t}\n\n\n\tpublic void setProductCategory(String productCategory) {\n\t\tthis.productCategory = productCategory;\n\t}\n\n\n\tpublic int getUnits() {\n\t\treturn units;\n\t}\n\n\n\tpublic void setUnits(int units) {\n\t\tthis.units = units;\n\t}\n\n\n\t@Override\n\tpublic String toString() {\n\t\treturn \"Product [productId=\" + productId + \", productName=\" + productName + \", productDescription=\"\n\t\t\t\t+ productDescription + \", productCategory=\" + productCategory + \", units=\" + units + \"]\";\n\t}\n\t\n\t\n\t\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/model/Product.java",
+      "language": "java",
+      "type": "file",
+      "name": "Product.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.model;\n\nimport java.io.Serializable;\n\npublic class User implements Serializable{\n\t\n\tprivate static final long serialVersionUID = 5926468583005150707L;\n\t\n\tprivate String username;\n\tprivate String password;\n\t\n\t\n\tpublic User() {\n\t\tsuper();\n\t}\n\n\n\tpublic User(String username, String password) {\n\t\tsuper();\n\t\tthis.username = username;\n\t\tthis.password = password;\n\t}\n\n\n\tpublic String getUsername() {\n\t\treturn username;\n\t}\n\n\n\tpublic void setUsername(String username) {\n\t\tthis.username = username;\n\t}\n\n\n\tpublic String getPassword() {\n\t\treturn password;\n\t}\n\n\n\tpublic void setPassword(String password) {\n\t\tthis.password = password;\n\t}\n\t\n\t\n\t\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/model/User.java",
+      "language": "java",
+      "type": "file",
+      "name": "User.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.model;\n\nimport java.io.Serializable;\n\npublic class JwtResponse implements Serializable {\n\n\tprivate static final long serialVersionUID = -8091879091924046844L;\n\tprivate final String jwttoken;\n\n\tpublic JwtResponse(String jwttoken) {\n\t\tthis.jwttoken = jwttoken;\n\t}\n\n\tpublic String getToken() {\n\t\treturn this.jwttoken;\n\t}\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/main/java/com/airbus/management/model/JwtResponse.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtResponse.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management;\n\n\nimport org.junit.Test;\nimport org.junit.runner.RunWith;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.context.junit4.SpringRunner;\n\n@RunWith(SpringRunner.class)\n@SpringBootTest\nclass AirbusManagementSpringApplicationTests {\n\n\t@Test\n\tvoid contextLoads() {\n\t\t\n\t}\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/test/java/com/airbus/management/AirbusManagementSpringApplicationTests.java",
+      "language": "java",
+      "type": "file",
+      "name": "AirbusManagementSpringApplicationTests.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.airbus.management.controller;\n\nimport static org.junit.Assert.assertNotNull;\nimport static org.mockito.Mockito.when;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport org.junit.Test;\nimport org.junit.runner.RunWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.runners.MockitoJUnitRunner;\nimport org.springframework.boot.test.context.SpringBootTest;\n\nimport com.airbus.management.model.Product;\nimport com.airbus.management.service.ProductService;\n\n@RunWith(MockitoJUnitRunner.class)\npublic class TestMainController {\n\t\n\t@InjectMocks\n\tprivate MainController mainController;\n\t\n\t@Mock\n\tprivate ProductService productService;\n\t\n\t@Test\n\tpublic void testGetAllProducts() {\n\t\tProduct product =new Product();\n\t\t\n\t\tproduct.setProductId(\"A01\");\n\t\tproduct.setProductName(\"Airport_test\");\n\t\t\n\t\tList<Product> productList=new ArrayList<>();\n\t\t\n\t\tproductList.add(product);\n\t\t\n\t\twhen(productService.getAllProducts()).thenReturn(productList);\n\t\t\n\t\tObject result=mainController.getAllProducts();\n\t\t\n\t\tassertNotNull(result);\n\t}\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "airbus-management-spring/src/test/java/com/airbus/management/controller/TestMainController.java",
+      "language": "java",
+      "type": "file",
+      "name": "TestMainController.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "// Karma configuration file, see link for more information\n// https://karma-runner.github.io/1.0/config/configuration-file.html\n\nmodule.exports = function (config) {\n  config.set({\n    basePath: '',\n    frameworks: ['jasmine', '@angular-devkit/build-angular'],\n    plugins: [\n      require('karma-jasmine'),\n      require('karma-chrome-launcher'),\n      require('karma-jasmine-html-reporter'),\n      require('karma-coverage'),\n      require('@angular-devkit/build-angular/plugins/karma')\n    ],\n    client: {\n      jasmine: {\n        // you can add configuration options for Jasmine here\n        // the possible options are listed at https://jasmine.github.io/api/edge/Configuration.html\n        // for example, you can disable the random execution with `random: false`\n        // or set a specific seed with `seed: 4321`\n      },\n      clearContext: false // leave Jasmine Spec Runner output visible in browser\n    },\n    jasmineHtmlReporter: {\n      suppressAll: true // removes the duplicated traces\n    },\n    coverageReporter: {\n      dir: require('path').join(__dirname, './coverage/AirbusInventory'),\n      subdir: '.',\n      reporters: [\n        { type: 'html' },\n        { type: 'text-summary' }\n      ]\n    },\n    reporters: ['progress', 'kjhtml'],\n    port: 9876,\n    colors: true,\n    logLevel: config.LOG_INFO,\n    autoWatch: true,\n    browsers: ['Chrome'],\n    singleRun: false,\n    restartOnFileChange: true\n  });\n};\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/karma.conf.js",
+      "language": "javascript",
+      "type": "file",
+      "name": "karma.conf.js",
+      "line": 1
+    }
+  },
+  {
+    "document": "/**\n * This file includes polyfills needed by Angular and is loaded before the app.\n * You can add your own extra polyfills to this file.\n *\n * This file is divided into 2 sections:\n *   1. Browser polyfills. These are applied before loading ZoneJS and are sorted by browsers.\n *   2. Application imports. Files imported after ZoneJS that should be loaded before your main\n *      file.\n *\n * The current setup is for so-called \"evergreen\" browsers; the last versions of browsers that\n * automatically update themselves. This includes Safari >= 10, Chrome >= 55 (including Opera),\n * Edge >= 13 on the desktop, and iOS 10 and Chrome on mobile.\n *\n * Learn more in https://angular.io/guide/browser-support\n */\n\n/***************************************************************************************************\n * BROWSER POLYFILLS\n */\n\n/**\n * IE11 requires the following for NgClass support on SVG elements\n */\n// import 'classlist.js';  // Run `npm install --save classlist.js`.\n\n/**\n * Web Animations `@angular/platform-browser/animations`\n * Only required if AnimationBuilder is used within the application and using IE/Edge or Safari.\n * Standard animation support in Angular DOES NOT require any polyfills (as of Angular 6.0).\n */\n// import 'web-animations-js';  // Run `npm install --save web-animations-js`.\n\n/**\n * By default, zone.js will patch all possible macroTask and DomEvents\n * user can disable parts of macroTask/DomEvents patch by setting following flags\n * because those flags need to be set before `zone.js` being loaded, and webpack\n * will put import in the top of bundle, so user need to create a separate file\n * in this directory (for example: zone-flags.ts), and put the following flags\n * into that file, and then add the following code before importing zone.js.\n * import './zone-flags';\n *\n * The flags allowed in zone-flags.ts are listed here.\n *\n * The following flags will work for all browsers.\n *\n * (window as any).__Zone_disable_requestAnimationFrame = true; // disable patch requestAnimationFrame\n * (window as any).__Zone_disable_on_property = true; // disable patch onProperty such as onclick\n * (window as any).__zone_symbol__UNPATCHED_EVENTS = ['scroll', 'mousemove']; // disable patch specified eventNames\n *\n *  in IE/Edge developer tools, the addEventListener will also be wrapped by zone.js\n *  with the following flag, it will bypass `zone.js` patch for IE/Edge\n *\n *  (window as any).__Zone_enable_cross_context_check = true;\n *\n */\n\n/***************************************************************************************************\n * Zone JS is required by default for Angular itself.\n */\nimport 'zone.js';  // Included with Angular CLI.\n\n\n/***************************************************************************************************\n * APPLICATION IMPORTS\n */\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/polyfills.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "polyfills.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "// This file is required by karma.conf.js and loads recursively all the .spec and framework files\n\nimport 'zone.js/testing';\nimport { getTestBed } from '@angular/core/testing';\nimport {\n  BrowserDynamicTestingModule,\n  platformBrowserDynamicTesting\n} from '@angular/platform-browser-dynamic/testing';\n\ndeclare const require: {\n  context(path: string, deep?: boolean, filter?: RegExp): {\n    keys(): string[];\n    <T>(id: string): T;\n  };\n};\n\n// First, initialize the Angular testing environment.\ngetTestBed().initTestEnvironment(\n  BrowserDynamicTestingModule,\n  platformBrowserDynamicTesting(),\n  { teardown: { destroyAfterEach: true }},\n);\n\n// Then we find all the tests.\nconst context = require.context('./', true, /\\.spec\\.ts$/);\n// And load the modules.\ncontext.keys().map(context);\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/test.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "test.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { enableProdMode } from '@angular/core';\nimport { platformBrowserDynamic } from '@angular/platform-browser-dynamic';\n\nimport { AppModule } from './app/app.module';\nimport { environment } from './environments/environment';\n\nif (environment.production) {\n  enableProdMode();\n}\n\nplatformBrowserDynamic().bootstrapModule(AppModule)\n  .catch(err => console.error(err));\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/main.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "main.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "export class Product{\n    productId:string;\n\tproductName:string;\n    productDescription:string;\n    productCategory:string;\n    units:number;\n\n    constructor(){\n        this.productId=\"\";\n        this.productName=\"\";\n        this.productDescription=\"\";\n        this.productCategory=\"\";\n        this.units=0;\n    }\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/Product.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "Product.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: './app.component.html',\n  styleUrls: ['./app.component.css']\n})\nexport class AppComponent {\n  title = 'AirbusInventory';\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/app.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "app.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "export class LoginFormClass{\n    username:string;\n\tpassword:string;\n\n    constructor(){\n        this.username=\"\";\n        this.password=\"\";\n    }\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/LoginFormClass.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "LoginFormClass.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Injectable } from '@angular/core';\nimport { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';\nimport { Observable } from 'rxjs';\nimport { AuthenticationServiceService} from './services/authentication-service.service';\nimport { RouterService } from './services/router.service';\n\n@Injectable({\n  providedIn: 'root'\n})\nexport class CanActivateRouteGuard {\n\n  constructor(private authService:AuthenticationServiceService,private routerService:RouterService) {}\n\n  canActivate(\n    next: ActivatedRouteSnapshot,\n    state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {\n        if(!this.authService.isUserLoggedIn())\n        {\n            this.routerService.routeToLogin();\n        }\n      return this.authService.isUserLoggedIn();\n    }\n}\n\n\n\n  \n\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/can-activate-guard.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "can-activate-guard.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { NgModule } from '@angular/core';\nimport { BrowserModule } from '@angular/platform-browser';\n\nimport { AppComponent } from './app.component';\nimport { LoginPageComponent } from './login-page/login-page.component';\nimport { DashboardComponent } from './dashboard/dashboard.component';\nimport { FlexLayoutModule } from '@angular/flex-layout';\nimport {MatToolbarModule} from '@angular/material/toolbar';\nimport { BrowserAnimationsModule } from '@angular/platform-browser/animations';\nimport {MatSidenavModule} from '@angular/material/sidenav';\nimport {MatIconModule} from '@angular/material/icon';\nimport { GetProductByCategoryComponent } from './get-product-by-category/get-product-by-category.component';\nimport { GetAllProductsComponent } from './get-all-products/get-all-products.component';\nimport { AddProductComponent } from './add-product/add-product.component';\nimport { UpdateProductComponent } from './update-product/update-product.component';\nimport {RouterModule, Routes} from '@angular/router';\nimport { MainNavComponent } from './main-nav/main-nav.component';\nimport { LayoutModule } from '@angular/cdk/layout';\nimport { MatButtonModule } from '@angular/material/button';\nimport { MatListModule } from '@angular/material/list';\nimport {MatFormFieldModule} from '@angular/material/form-field';\nimport {MatSelectModule} from '@angular/material/select';\nimport { MatInputModule } from '@angular/material/input';\nimport { MatCardModule } from '@angular/material/card';\nimport { ProductService } from './services/product.service';\nimport { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';\nimport { FormsModule, ReactiveFormsModule } from '@angular/forms';\nimport { Ng2SearchPipeModule } from 'ng2-search-filter';\nimport { SuccessfulDialogComponent } from './successful-dialog/successful-dialog.component';\nimport { UnSuccessfulDialogComponent } from './un-successful-dialog/un-successful-dialog.component';\nimport {MatDialogModule} from '@angular/material/dialog';\nimport { AuthenticationServiceService } from './services/authentication-service.service';\nimport { RouterService } from './services/router.service';\nimport { CanActivateRouteGuard} from './can-activate-guard';\n\nimport { Ng2OrderModule } from 'ng2-order-pipe';\n\nconst routes: Routes=[\n  {\n    path:'login',//path is http:localhost:4200/login\n    component:LoginPageComponent\n  },\n  {\n    path:'dashboard',\n    component: GetAllProductsComponent,\n    canActivate:[CanActivateRouteGuard]\n  },\n  {\n    path:'productByCategory',//path is http:localhost:4200/productByCategory\n    component:GetProductByCategoryComponent,\n    canActivate:[CanActivateRouteGuard]\n  },\n  {\n    path:'getAllProducts',//path is http:localhost:4200/getAllProducts\n    component:GetAllProductsComponent,\n    canActivate:[CanActivateRouteGuard]\n  },\n  {\n    path:'add',//path is http:localhost:4200/add\n    component:AddProductComponent,\n    canActivate:[CanActivateRouteGuard]\n  },\n  {\n    path:'update',//path is http:localhost:4200/update\n    component:UpdateProductComponent,\n    canActivate:[CanActivateRouteGuard]\n  },\n  {\n    //by default we are opening login\n        path:'',\n        redirectTo:'login',\n        pathMatch:'full'\n  }\n]\n\n\n\n@NgModule({\n  declarations: [\n    AppComponent,\n    LoginPageComponent,\n    DashboardComponent,\n    GetProductByCategoryComponent,\n    GetAllProductsComponent,\n    AddProductComponent,\n    UpdateProductComponent,\n    MainNavComponent,\n    SuccessfulDialogComponent,\n    UnSuccessfulDialogComponent\n  ],\n  imports: [\n    BrowserModule,\n    FlexLayoutModule,\n    MatToolbarModule,\n    BrowserAnimationsModule,\n    MatSidenavModule,\n    MatIconModule,\n    RouterModule.forRoot(routes),\n    LayoutModule,\n    MatButtonModule,\n    MatListModule,\n    MatFormFieldModule,\n    MatSelectModule,\n    MatInputModule,\n    MatCardModule,\n    HttpClientModule,\n    FormsModule,\n    ReactiveFormsModule,\n    Ng2SearchPipeModule,\n    MatDialogModule,\n    Ng2OrderModule\n  ],\n  providers: [ProductService,AuthenticationServiceService,AuthenticationServiceService,RouterService],\n  bootstrap: [AppComponent]\n})\nexport class AppModule { }\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/app.module.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "app.module.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { TestBed } from '@angular/core/testing';\nimport { AppComponent } from './app.component';\n\ndescribe('AppComponent', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [\n        AppComponent\n      ],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    const fixture = TestBed.createComponent(AppComponent);\n    const app = fixture.componentInstance;\n    expect(app).toBeTruthy();\n  });\n\n  it(`should have as title 'AirbusInventory'`, () => {\n    const fixture = TestBed.createComponent(AppComponent);\n    const app = fixture.componentInstance;\n    expect(app.title).toEqual('AirbusInventory');\n  });\n\n  it('should render title', () => {\n    const fixture = TestBed.createComponent(AppComponent);\n    fixture.detectChanges();\n    const compiled = fixture.nativeElement as HTMLElement;\n    expect(compiled.querySelector('.content span')?.textContent).toContain('AirbusInventory app is running!');\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/app.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "app.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\nimport { FormControl, FormGroup, Validators } from '@angular/forms';\nimport { Product } from '../Product';\nimport { ProductService } from '../services/product.service';\nimport { SharedServiceService } from '../services/shared-service.service';\n\n@Component({\n  selector: 'app-add-product',\n  templateUrl: './add-product.component.html',\n  styleUrls: ['./add-product.component.css']\n})\nexport class AddProductComponent implements OnInit {\n\n  product: Product = new Product();\n  \n  successMessage:string =\"\";\n  errMessage: string =\"\";\n\n  constructor(private productService:ProductService, private sharedServiceService:SharedServiceService) { \n\n  }\n\n\n  ngOnInit(): void {\n  }\n\n  addProductForm=new FormGroup({\n    \n    productid:new FormControl('',[Validators.required]),\n    productname:new FormControl('',[Validators.required]),\n    units: new FormControl('',[Validators.required]),\n    category: new FormControl('',[Validators.required]),\n    description: new FormControl('',[Validators.required]),\n  })\n\n  get productid(){\n    return this.addProductForm.get('productid');\n  }\n\n  get productname(){\n    return this.addProductForm.get('productname');\n  }\n\n  get units(){\n    return this.addProductForm.get('units');\n  }\n\n  get category(){\n    return this.addProductForm.get('category');\n  }\n\n  get description(){\n    return this.addProductForm.get('description');\n  }\n\n  addProduct(){\n\n    this.product.productId=this.productid?.value;\n    this.product.productName=this.productname?.value;\n    this.product.units=this.units?.value;\n    this.product.productCategory=this.category?.value;\n    this.product.productDescription=this.description?.value;\n\n    console.log(this.product);\n\n\n    if(this.product.productId==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Id is required\";\n    }\n    else if(this.product.productName==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Name is required\";\n    }\n    else if(this.product.productCategory==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Category is required\";\n    }\n    else if(this.product.units==0  || this.product.units==null)\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Units can not be 0\";\n    }\n    else if(this.product.productDescription==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Description is required\";\n    }\n    else{\n\n      this.productService.addProduct(this.product).subscribe(data => {\n       \n        if(data)\n        {\n            this.errMessage=\"\";\n            this.successMessage=\"Product successfully added to the catalog\";\n        }\n        else{\n          this.successMessage=\"\";\n          this.errMessage=\"Product could not be Added to the catalog : Check Specification of your product\";\n        }\n  \n      })\n\n    }\n\n   \n  }\n\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/add-product/add-product.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "add-product.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { ComponentFixture, TestBed } from '@angular/core/testing';\n\nimport { AddProductComponent } from './add-product.component';\n\ndescribe('AddProductComponent', () => {\n  let component: AddProductComponent;\n  let fixture: ComponentFixture<AddProductComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ AddProductComponent ]\n    })\n    .compileComponents();\n  });\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(AddProductComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/add-product/add-product.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "add-product.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component } from '@angular/core';\nimport { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';\nimport { Observable } from 'rxjs';\nimport { map, shareReplay } from 'rxjs/operators';\n\n@Component({\n  selector: 'app-main-nav',\n  templateUrl: './main-nav.component.html',\n  styleUrls: ['./main-nav.component.css']\n})\nexport class MainNavComponent {\n\n  isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)\n    .pipe(\n      map(result => result.matches),\n      shareReplay()\n    );\n\n  constructor(private breakpointObserver: BreakpointObserver) {}\n\n  logout(){\n    localStorage.removeItem('token');\n  }\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/main-nav/main-nav.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "main-nav.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { LayoutModule } from '@angular/cdk/layout';\nimport { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';\nimport { NoopAnimationsModule } from '@angular/platform-browser/animations';\nimport { MatButtonModule } from '@angular/material/button';\nimport { MatIconModule } from '@angular/material/icon';\nimport { MatListModule } from '@angular/material/list';\nimport { MatSidenavModule } from '@angular/material/sidenav';\nimport { MatToolbarModule } from '@angular/material/toolbar';\n\nimport { MainNavComponent } from './main-nav.component';\n\ndescribe('MainNavComponent', () => {\n  let component: MainNavComponent;\n  let fixture: ComponentFixture<MainNavComponent>;\n\n  beforeEach(waitForAsync(() => {\n    TestBed.configureTestingModule({\n      declarations: [MainNavComponent],\n      imports: [\n        NoopAnimationsModule,\n        LayoutModule,\n        MatButtonModule,\n        MatIconModule,\n        MatListModule,\n        MatSidenavModule,\n        MatToolbarModule,\n      ]\n    }).compileComponents();\n  }));\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(MainNavComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should compile', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/main-nav/main-nav.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "main-nav.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\nimport { FormControl, FormGroup, Validators } from '@angular/forms';\nimport { ProductService } from '../services/product.service';\n\n@Component({\n  selector: 'app-get-product-by-category',\n  templateUrl: './get-product-by-category.component.html',\n  styleUrls: ['./get-product-by-category.component.css']\n})\nexport class GetProductByCategoryComponent implements OnInit {\n\n  productList:any;\n  product:any;\n  key:any=\"\";\n  headers = [\"Id\", \"Product Name\", \"Product Description\", \"Category\", \"Units\"];\n\n\n  constructor(private productService: ProductService) { }\n\n\n  ngOnInit(): void {\n    \n  }\n\n  \n  categoryForm=new FormGroup({\n    \n    category: new FormControl('',[Validators.required])\n  })\n\n  get category(){\n    return this.categoryForm.get('category');\n  }\n\n  getProductByCategory(){\n\n    this.key=this.categoryForm.value;\n\n    this.productService.getAllProductsByCategory(this.key).subscribe(data => {\n      this.productList = data;\n    });\n\n  }\n\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/get-product-by-category/get-product-by-category.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "get-product-by-category.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { ComponentFixture, TestBed } from '@angular/core/testing';\n\nimport { GetProductByCategoryComponent } from './get-product-by-category.component';\n\ndescribe('GetProductByCategoryComponent', () => {\n  let component: GetProductByCategoryComponent;\n  let fixture: ComponentFixture<GetProductByCategoryComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ GetProductByCategoryComponent ]\n    })\n    .compileComponents();\n  });\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(GetProductByCategoryComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/get-product-by-category/get-product-by-category.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "get-product-by-category.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\n\n@Component({\n  selector: 'app-dashboard',\n  templateUrl: './dashboard.component.html',\n  styleUrls: ['./dashboard.component.css']\n})\nexport class DashboardComponent implements OnInit {\n\n  title = 'app';\n  constructor() { }\n\n  ngOnInit(): void {\n  }\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/dashboard/dashboard.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "dashboard.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { ComponentFixture, TestBed } from '@angular/core/testing';\n\nimport { DashboardComponent } from './dashboard.component';\n\ndescribe('DashboardComponent', () => {\n  let component: DashboardComponent;\n  let fixture: ComponentFixture<DashboardComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ DashboardComponent ]\n    })\n    .compileComponents();\n  });\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(DashboardComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/dashboard/dashboard.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "dashboard.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\nimport { FormControl, FormGroup, Validators } from '@angular/forms';\nimport { MatDialog } from '@angular/material/dialog';\nimport { Product } from '../Product';\nimport { ProductService } from '../services/product.service';\nimport { SharedServiceService } from '../services/shared-service.service';\nimport { SuccessfulDialogComponent } from '../successful-dialog/successful-dialog.component';\nimport { UnSuccessfulDialogComponent } from '../un-successful-dialog/un-successful-dialog.component';\n\n@Component({\n  selector: 'app-update-product',\n  templateUrl: './update-product.component.html',\n  styleUrls: ['./update-product.component.css']\n})\nexport class UpdateProductComponent implements OnInit {\n\n  product:Product  = new Product();\n   \n  successMessage:string =\"\";\n  errMessage: string =\"\";\n\n  constructor(private productService: ProductService, private dialog:MatDialog, private sharedServices:SharedServiceService) { \n  }\n\n  ngOnInit(): void {\n\n    this.product=this.sharedServices.getProduct();\n  }\n\n  \n  updateProductForm=new FormGroup({\n    productname:new FormControl('',[Validators.required]),\n    units: new FormControl('',[Validators.required]),\n    category: new FormControl('',[Validators.required]),\n    description: new FormControl('',[Validators.required]),\n  })\n\n  get productname(){\n    return this.updateProductForm.get('productname');\n  }\n\n  get units(){\n    return this.updateProductForm.get('units');\n  }\n\n  get category(){\n    return this.updateProductForm.get('category');\n  }\n\n  get description(){\n    return this.updateProductForm.get('description');\n  }\n\n  updateProduct(){\n\n    this.product.productName=this.productname?.value;\n    this.product.units=this.units?.value;\n    this.product.productCategory=this.category?.value;\n    this.product.productDescription=this.description?.value;\n\n    \n\n    if(this.product.productId==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Id is required\";\n    }\n    else if(this.product.productName==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Name is required\";\n    }\n    else if(this.product.productCategory==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Category is required\";\n    }\n    else if(this.product.units==0 || this.product.units==null)\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Units can not be 0\";\n    }\n    else if(this.product.productDescription==\"\")\n    {\n      this.errMessage=\"Product could not be Added to the catalog : Product Description is required\";\n    }\n    else{\n      this.productService.updateProduct(this.product, this.product.productId).subscribe(data => {\n\n        if(data)\n        {\n          this.openSuccessfulDialog();\n        }\n        else{\n          this.openunSuccessfulDialog();\n        }\n        \n      });\n\n    }\n\n  }\n   \n  openSuccessfulDialog() {\n    this.sharedServices.setdialogtitle(\"Successfull\");\n    this.sharedServices.setdialogcontent(\"Product Updated Successfully !!\");\n    this.dialog.open(SuccessfulDialogComponent);\n  }\n\n  openunSuccessfulDialog() {\n    this.sharedServices.setdialogtitle(\"Unsuccessfull\");\n    this.sharedServices.setdialogcontent(\"Product could not be Updated !!\");\n    this.dialog.open(UnSuccessfulDialogComponent);\n  }\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/update-product/update-product.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "update-product.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { ComponentFixture, TestBed } from '@angular/core/testing';\n\nimport { UpdateProductComponent } from './update-product.component';\n\ndescribe('UpdateProductComponent', () => {\n  let component: UpdateProductComponent;\n  let fixture: ComponentFixture<UpdateProductComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ UpdateProductComponent ]\n    })\n    .compileComponents();\n  });\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(UpdateProductComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/update-product/update-product.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "update-product.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\nimport { FormControl, FormGroup, Validators } from '@angular/forms';\nimport { LoginFormClass } from '../LoginFormClass';\nimport { AuthenticationServiceService } from '../services/authentication-service.service';\nimport { RouterService } from '../services/router.service';\n\n@Component({\n  selector: 'app-login-page',\n  templateUrl: './login-page.component.html',\n  styleUrls: ['./login-page.component.css']\n})\nexport class LoginPageComponent implements OnInit {\n\n  \n  successMessage:string =\"\";\n  errMessage: string =\"\";\n\n  loginFormClass: LoginFormClass = new LoginFormClass();\n  constructor(private authenticateService: AuthenticationServiceService, private routerService:RouterService) { }\n\n  ngOnInit(): void {\n  }\n\n  \n  loginForm=new FormGroup({\n    \n    emailid:new FormControl('',[Validators.required,Validators.email]),\n    password:new FormControl('',[Validators.required])\n  })\n\n  get emailid(){\n    return this.loginForm.get('emailid');\n  }\n\n  get password(){\n    return this.loginForm.get('password');\n  }\n\n  login(){\n\n    \n    this.loginFormClass.username=this.emailid?.value;\n    this.loginFormClass.password=this.password?.value;\n\n    \n    if(this.loginFormClass.username==\"\")\n    {\n      this.errMessage=\"Email Id is required\";\n    }\n    else if(this.loginFormClass.password==\"\")\n    {\n      this.errMessage=\"Password is required\";\n    }\n    else{\n            if(this.loginForm.valid)\n            {\n              this.authenticateService.authenticate(this.loginFormClass).subscribe(data => {\n\n                  localStorage.setItem('token',data.token);\n                  if (localStorage.getItem('token') !== null) {\n\n                   \n                    this.routerService.routeToDashboard();\n                    } \n              });\n            }\n            else{\n              this.errMessage=\"UserName should be your Email Id\";\n            }\n        }\n\n  }\n\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/login-page/login-page.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "login-page.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { HttpClientModule } from '@angular/common/http';\nimport { async, ComponentFixture, TestBed } from '@angular/core/testing';\nimport { FormsModule, ReactiveFormsModule } from '@angular/forms';\nimport { RouterModule, Routes } from '@angular/router';\nimport { CanActivateRouteGuard } from '../can-activate-guard';\nimport { GetAllProductsComponent } from '../get-all-products/get-all-products.component';\nimport { AuthenticationServiceService } from '../services/authentication-service.service';\nimport { RouterService } from '../services/router.service';\n\nimport { LoginPageComponent } from './login-page.component';\n\n\nconst routes: Routes=[\n  {\n    path:'login',//path is http:localhost:4200/login\n    component:LoginPageComponent\n  },\n  {\n    path:'dashboard',\n    component: GetAllProductsComponent,\n    canActivate:[CanActivateRouteGuard]\n  }\n]\n\ndescribe('LoginPageComponent', () => {\n  let component: LoginPageComponent;\n  let fixture: ComponentFixture<LoginPageComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ LoginPageComponent ],\n      imports:[\n        HttpClientModule,\n        FormsModule,\n        ReactiveFormsModule,\n        RouterModule.forRoot(routes),\n      ],\n      providers:[RouterService,AuthenticationServiceService]\n    })\n    .compileComponents();\n  });\n\n  it(`form should be invalid`, async(() => {\n    component.loginForm.controls['emailid'].setValue('');\n    component.loginForm.controls['password'].setValue('');\n\n    expect(component.loginForm.valid).toBeFalsy();\n\n  }));\n\n  it(`form should be Valid`, async(() => {\n    component.loginForm.controls['emailid'].setValue('airbus02@gmail.com');\n    component.loginForm.controls['password'].setValue('1234');\n\n    expect(component.loginForm.valid).toBeTruthy();\n\n  }));\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(LoginPageComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/login-page/login-page.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "login-page.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\nimport { RouterService } from '../services/router.service';\nimport { SharedServiceService } from '../services/shared-service.service';\n\n@Component({\n  selector: 'app-successful-dialog',\n  templateUrl: './successful-dialog.component.html',\n  styleUrls: ['./successful-dialog.component.css']\n})\nexport class SuccessfulDialogComponent implements OnInit {\n\n  title:string=\"\";\n  content:string=\"\";\n\n  constructor(private sharedservice:SharedServiceService,private routerService: RouterService) { }\n\n  ngOnInit(): void {\n    \n  this.title=this.sharedservice.getdialogtitle();\n  this.content=this.sharedservice.getdialogcontent();\n}\n\n\nrefreshPage(){\n  this.routerService.routeToAllProduct();\n}\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/successful-dialog/successful-dialog.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "successful-dialog.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { ComponentFixture, TestBed } from '@angular/core/testing';\n\nimport { SuccessfulDialogComponent } from './successful-dialog.component';\n\ndescribe('SuccessfulDialogComponent', () => {\n  let component: SuccessfulDialogComponent;\n  let fixture: ComponentFixture<SuccessfulDialogComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ SuccessfulDialogComponent ]\n    })\n    .compileComponents();\n  });\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(SuccessfulDialogComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/successful-dialog/successful-dialog.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "successful-dialog.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { ComponentFixture, TestBed } from '@angular/core/testing';\n\nimport { GetAllProductsComponent } from './get-all-products.component';\n\ndescribe('GetAllProductsComponent', () => {\n  let component: GetAllProductsComponent;\n  let fixture: ComponentFixture<GetAllProductsComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ GetAllProductsComponent ]\n    })\n    .compileComponents();\n  });\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(GetAllProductsComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/get-all-products/get-all-products.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "get-all-products.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\nimport { FormControl, FormGroup } from '@angular/forms';\nimport { MatDialog } from '@angular/material/dialog';\nimport { Product} from '../Product';\nimport { ProductService } from '../services/product.service';\nimport { RouterService } from '../services/router.service';\nimport { SharedServiceService } from '../services/shared-service.service';\nimport { SuccessfulDialogComponent } from '../successful-dialog/successful-dialog.component';\nimport { UnSuccessfulDialogComponent } from '../un-successful-dialog/un-successful-dialog.component';\n\n@Component({\n  selector: 'app-get-all-products',\n  templateUrl: './get-all-products.component.html',\n  styleUrls: ['./get-all-products.component.css']\n})\nexport class GetAllProductsComponent implements OnInit {\n\n productList:any;\n product:any;\n\n  constructor(private productService: ProductService,public dialog: MatDialog, private sharedServices: SharedServiceService, private routerService:RouterService) { }\n\n  ngOnInit(): void {\n    this.productService.getAllProducts().subscribe(data => {\n      this.productList = data;\n      \n    });\n  }\n\n  deleteProduct(productId: string){\n\n    this.productService.deleteProduct(productId).subscribe(data => {\n\n      if(data)\n      {\n        this.openSuccessfulDialog();\n        this.ngOnInit();\n      }\n      else{\n        this.openunSuccessfulDialog();\n        this.ngOnInit();\n      }\n      \n    });\n  }\n\n  updateProduct(product: Product){\n\n    this.sharedServices.setProduct(product);\n    this.routerService.routeToUpdateProduct();\n  }\n\n   \n  openSuccessfulDialog() {\n    this.sharedServices.setdialogtitle(\"Successfull\");\n    this.sharedServices.setdialogcontent(\"Product Deleted Successfully !!\");\n    this.dialog.open(SuccessfulDialogComponent);\n  }\n\n  openunSuccessfulDialog() {\n    this.sharedServices.setdialogtitle(\"Unsuccessfull\");\n    this.sharedServices.setdialogcontent(\"Product could not be Deleted !!\");\n    this.dialog.open(UnSuccessfulDialogComponent);\n  }\n  \n  key: string ='id';\n  reverse: boolean=false;\n  sort(key:string)\n  {\n    this.key=key;\n    this.reverse=!this.reverse;\n  }\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/get-all-products/get-all-products.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "get-all-products.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { ComponentFixture, TestBed } from '@angular/core/testing';\n\nimport { UnSuccessfulDialogComponent } from './un-successful-dialog.component';\n\ndescribe('UnSuccessfulDialogComponent', () => {\n  let component: UnSuccessfulDialogComponent;\n  let fixture: ComponentFixture<UnSuccessfulDialogComponent>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      declarations: [ UnSuccessfulDialogComponent ]\n    })\n    .compileComponents();\n  });\n\n  beforeEach(() => {\n    fixture = TestBed.createComponent(UnSuccessfulDialogComponent);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/un-successful-dialog/un-successful-dialog.component.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "un-successful-dialog.component.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Component, OnInit } from '@angular/core';\nimport { RouterService } from '../services/router.service';\nimport { SharedServiceService } from '../services/shared-service.service';\n\n@Component({\n  selector: 'app-un-successful-dialog',\n  templateUrl: './un-successful-dialog.component.html',\n  styleUrls: ['./un-successful-dialog.component.css']\n})\nexport class UnSuccessfulDialogComponent implements OnInit {\n\n  \n  title:string=\"\";\n  content:string=\"\";\n  constructor(private sharedservice:SharedServiceService,private routerService: RouterService) { }\n\n  ngOnInit(): void {\n    \n  this.title=this.sharedservice.getdialogtitle();\n  this.content=this.sharedservice.getdialogcontent();\n}\n\n\nrefreshPage(){\n  this.routerService.routeToAllProduct();\n}\n}",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/un-successful-dialog/un-successful-dialog.component.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "un-successful-dialog.component.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { HttpClient, HttpHeaders } from '@angular/common/http';\nimport { Injectable, SystemJsNgModuleLoader } from '@angular/core';\nimport { Observable } from 'rxjs';\nimport { map } from 'rxjs/operators';\nimport { LoginFormClass } from '../LoginFormClass';\n\n@Injectable({\n  providedIn: 'root'\n})\nexport class AuthenticationServiceService {\n\n  \n  constructor(private httpClient: HttpClient) { }\n\n  authenticate(userObj:LoginFormClass): Observable<any> {\n    return this.httpClient.post<any>('http://localhost:8080/airbusManagement/JWT/authenticateUser',userObj);\n  }\n\n  isUserLoggedIn() {\n    let user = localStorage.getItem('token');\n    return !(user === null);\n  }\n\n}\n\n// .pipe(\n//   map(\n//     userData => {\n//      console.log(\"authenticatio done\");\n//      sessionStorage.setItem('username',userObj.username);\n//      let tokenStr= 'Bearer '+userData.token;\n//      sessionStorage.setItem('token', tokenStr);\n//      return userData;\n//     }\n//   )\n\n//  );",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/authentication-service.service.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "authentication-service.service.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Injectable } from '@angular/core';\nimport { HttpClient, HttpHeaders } from '@angular/common/http';\nimport { Observable } from 'rxjs';\nimport { Product } from '../Product';\nimport { SharedServiceService } from './shared-service.service';\n\n@Injectable({\n  providedIn: 'root'\n})\nexport class ProductService {\n\n  constructor(private httpClient: HttpClient, private sharedServiceService:SharedServiceService) { }\n\n\n  getAllProducts(): Observable<any> {\n    \n    return this.httpClient.get<any>('http://localhost:8080/airbusManagement/getAllProducts',{\n      headers:new HttpHeaders(\n        {\n          'Authorization' : `Bearer ${localStorage.getItem('token')}`\n        }\n      )\n    });\n  }\n\n  addProduct(product:Product): Observable<any>{\n    return this.httpClient.post<any>('http://localhost:8080/airbusManagement/addProduct',product,{\n      headers:new HttpHeaders(\n        {\n          'Authorization' : `Bearer ${localStorage.getItem('token')}`\n        }\n      )\n    });\n  }\n\n  getAllProductsByCategory(category: any): Observable<any> {\n    return this.httpClient.get<any>(`http://localhost:8080/airbusManagement/getProductsByCategory/${category['category']}`,{\n      headers:new HttpHeaders(\n        {\n          'Authorization' : `Bearer ${localStorage.getItem('token')}`\n        }\n      )\n    });\n  }\n\n  deleteProduct(productId: any): Observable<any> {\n    return this.httpClient.delete<any>(`http://localhost:8080/airbusManagement/deleteProduct/${productId}`,{\n      headers:new HttpHeaders(\n        {\n          'Authorization' : `Bearer ${localStorage.getItem('token')}`\n        }\n      )\n    });\n  }\n\n  updateProduct(product:Product,productId: any): Observable<any>{\n    return this.httpClient.post<any>(`http://localhost:8080/airbusManagement/updateProduct/${productId}`,product,{\n      headers:new HttpHeaders(\n        {\n          'Authorization' : `Bearer ${localStorage.getItem('token')}`\n        }\n      )\n    });\n  }\n\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/product.service.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "product.service.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { TestBed } from '@angular/core/testing';\n\nimport { AuthenticationServiceService } from './authentication-service.service';\n\ndescribe('AuthenticationServiceService', () => {\n  let service: AuthenticationServiceService;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({});\n    service = TestBed.inject(AuthenticationServiceService);\n  });\n\n  it('should be created', () => {\n    expect(service).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/authentication-service.service.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "authentication-service.service.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { TestBed } from '@angular/core/testing';\n\nimport { SharedServiceService } from './shared-service.service';\n\ndescribe('SharedServiceService', () => {\n  let service: SharedServiceService;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({});\n    service = TestBed.inject(SharedServiceService);\n  });\n\n  it('should be created', () => {\n    expect(service).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/shared-service.service.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "shared-service.service.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { TestBed } from '@angular/core/testing';\n\nimport { RouterService } from './router.service';\n\ndescribe('RouterService', () => {\n  let service: RouterService;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({});\n    service = TestBed.inject(RouterService);\n  });\n\n  it('should be created', () => {\n    expect(service).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/router.service.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "router.service.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { TestBed } from '@angular/core/testing';\n\nimport { ProductService } from './product.service';\n\ndescribe('ProductService', () => {\n  let service: ProductService;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({});\n    service = TestBed.inject(ProductService);\n  });\n\n  it('should be created', () => {\n    expect(service).toBeTruthy();\n  });\n});\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/product.service.spec.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "product.service.spec.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Injectable } from '@angular/core';\n\n@Injectable({\n  providedIn: 'root'\n})\nexport class SharedServiceService {\n\n  title:string=\"\";\n  content:string=\"\";\n  product:any;\n\n  constructor() { }\n\n  setdialogtitle(title:string){\n    this.title=title;\n  }\n\n  setdialogcontent(content:string){\n    this.content=content;\n\n  }\n\n  getdialogtitle(){\n    return this.title;\n  }\n  getdialogcontent(){\n    return this.content;\n\n  }\n\n  setProduct(product:any){\n      this.product=product;\n  }\n\n  getProduct(){\n    return this.product;\n  }\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/shared-service.service.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "shared-service.service.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "import { Injectable } from '@angular/core';\nimport { Router } from '@angular/router';\n\n@Injectable({\n  providedIn: 'root'\n})\nexport class RouterService {\n\n  constructor(private router:Router) { }\n\n  routeToLogin(){\n    this.router.navigate(['login']);\n  }\n\n  routeToDashboard(){\n    this.router.navigate(['dashboard']);\n  }\n\n  routeToAllProduct(){\n    this.router.navigate(['getAllProducts']);\n  }\n\n  routeToUpdateProduct(){\n    this.router.navigate(['update']);\n  }\n}\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/app/services/router.service.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "router.service.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "export const environment = {\n  production: true\n};\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/environments/environment.prod.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "environment.prod.ts",
+      "line": 1
+    }
+  },
+  {
+    "document": "// This file can be replaced during build by using the `fileReplacements` array.\n// `ng build` replaces `environment.ts` with `environment.prod.ts`.\n// The list of file replacements can be found in `angular.json`.\n\nexport const environment = {\n  production: false\n};\n\n/*\n * For easier debugging in development mode, you can import the following file\n * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.\n *\n * This import should be commented out in production mode because it will have a negative impact\n * on performance if an error is thrown.\n */\n// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.\n",
+    "metadata": {
+      "repository": "gh_akash-goyal-github_inventory-management-system",
+      "file": "AirbusInventory/src/environments/environment.ts",
+      "language": "typescript",
+      "type": "file",
+      "name": "environment.ts",
+      "line": 1
+    }
+  }
+]

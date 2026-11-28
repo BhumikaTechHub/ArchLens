@@ -1,0 +1,277 @@
+{
+  "nodes": [
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/TaskmanagerApplication.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskmanagerApplication.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/TaskmanagerApplication.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/filter/RequestLoggingFilter.java",
+      "type": "file",
+      "language": "java",
+      "label": "RequestLoggingFilter.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/filter/RequestLoggingFilter.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/controller/TaskController.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskController.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/controller/TaskController.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/controller/AuthController.java",
+      "type": "file",
+      "language": "java",
+      "label": "AuthController.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/controller/AuthController.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/controller/AdminController.java",
+      "type": "file",
+      "language": "java",
+      "label": "AdminController.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/controller/AdminController.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/service/AuthService.java",
+      "type": "file",
+      "language": "java",
+      "label": "AuthService.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/service/AuthService.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/service/AdminService.java",
+      "type": "file",
+      "language": "java",
+      "label": "AdminService.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/service/AdminService.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/service/TaskService.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskService.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/service/TaskService.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/config/SwaggerConfig.java",
+      "type": "file",
+      "language": "java",
+      "label": "SwaggerConfig.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/config/SwaggerConfig.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/repository/TaskRepository.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskRepository.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/repository/TaskRepository.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/repository/UserRepository.java",
+      "type": "file",
+      "language": "java",
+      "label": "UserRepository.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/repository/UserRepository.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/UnauthorizedException.java",
+      "type": "file",
+      "language": "java",
+      "label": "UnauthorizedException.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/UnauthorizedException.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/ResourceNotFoundException.java",
+      "type": "file",
+      "language": "java",
+      "label": "ResourceNotFoundException.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/ResourceNotFoundException.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/GlobalExceptionHandler.java",
+      "type": "file",
+      "language": "java",
+      "label": "GlobalExceptionHandler.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/GlobalExceptionHandler.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/ApiErrorResponse.java",
+      "type": "file",
+      "language": "java",
+      "label": "ApiErrorResponse.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/ApiErrorResponse.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/EmailAlreadyExistsException.java",
+      "type": "file",
+      "language": "java",
+      "label": "EmailAlreadyExistsException.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/exception/EmailAlreadyExistsException.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/enums/Role.java",
+      "type": "file",
+      "language": "java",
+      "label": "Role.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/enums/Role.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/enums/Status.java",
+      "type": "file",
+      "language": "java",
+      "label": "Status.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/enums/Status.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/enums/Priority.java",
+      "type": "file",
+      "language": "java",
+      "label": "Priority.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/enums/Priority.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/LoginRequest.java",
+      "type": "file",
+      "language": "java",
+      "label": "LoginRequest.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/LoginRequest.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/RegisterRequest.java",
+      "type": "file",
+      "language": "java",
+      "label": "RegisterRequest.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/RegisterRequest.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/TaskRequest.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskRequest.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/TaskRequest.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/AuthResponse.java",
+      "type": "file",
+      "language": "java",
+      "label": "AuthResponse.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/AuthResponse.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/TaskResponse.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskResponse.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/dto/TaskResponse.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/JwtAuthenticationFilter.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtAuthenticationFilter.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/JwtAuthenticationFilter.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/JwtService.java",
+      "type": "file",
+      "language": "java",
+      "label": "JwtService.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/JwtService.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/SecurityConfig.java",
+      "type": "file",
+      "language": "java",
+      "label": "SecurityConfig.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/SecurityConfig.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/CustomUserDetailsService.java",
+      "type": "file",
+      "language": "java",
+      "label": "CustomUserDetailsService.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/security/CustomUserDetailsService.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/mapper/TaskMapper.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskMapper.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/mapper/TaskMapper.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/entity/User.java",
+      "type": "file",
+      "language": "java",
+      "label": "User.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/entity/User.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/entity/Task.java",
+      "type": "file",
+      "language": "java",
+      "label": "Task.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/main/java/com/example/taskmanager/entity/Task.java",
+      "file_category": "production"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/test/java/com/example/taskmanager/TaskmanagerApplicationTests.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskmanagerApplicationTests.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/test/java/com/example/taskmanager/TaskmanagerApplicationTests.java",
+      "file_category": "test"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/test/java/com/example/taskmanager/service/TaskServiceTest.java",
+      "type": "file",
+      "language": "java",
+      "label": "TaskServiceTest.java",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_bhumikatechhub_task-manager/src/test/java/com/example/taskmanager/service/TaskServiceTest.java",
+      "file_category": "test"
+    }
+  ],
+  "edges": [],
+  "unresolved_relationships": [],
+  "unresolved_call_details": [],
+  "call_resolution": {
+    "resolved_calls": 0,
+    "unresolved_calls": 0,
+    "unresolved_reasons": {},
+    "method": "Conservative same-file, class-scope, and imported-symbol resolution"
+  }
+}

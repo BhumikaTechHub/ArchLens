@@ -1,0 +1,365 @@
+[
+  {
+    "document": "package com.example.taskmanager;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class TaskmanagerApplication {\n\n\tpublic static void main(String[] args) {\n\t\tSpringApplication.run(TaskmanagerApplication.class, args);\n\t}\n\n}\n",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/TaskmanagerApplication.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskmanagerApplication.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.filter;\n\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.ServletException;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport org.springframework.stereotype.Component;\nimport org.springframework.web.filter.OncePerRequestFilter;\n\nimport java.io.IOException;\n\n@Component\npublic class RequestLoggingFilter extends OncePerRequestFilter {\n\n    private static final Logger logger =\n            LoggerFactory.getLogger(RequestLoggingFilter.class);\n\n    @Override\n    protected void doFilterInternal(\n            HttpServletRequest request,\n            HttpServletResponse response,\n            FilterChain filterChain\n    ) throws ServletException, IOException {\n\n        logger.info(\n                \"{} {}\",\n                request.getMethod(),\n                request.getRequestURI()\n        );\n\n        filterChain.doFilter(request, response);\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/filter/RequestLoggingFilter.java",
+      "language": "java",
+      "type": "file",
+      "name": "RequestLoggingFilter.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.controller;\nimport io.swagger.v3.oas.annotations.Operation;\nimport io.swagger.v3.oas.annotations.tags.Tag;\nimport com.example.taskmanager.dto.TaskRequest;\nimport com.example.taskmanager.dto.TaskResponse;\nimport com.example.taskmanager.service.TaskService;\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\n\nimport com.example.taskmanager.enums.Priority;\nimport com.example.taskmanager.enums.Status;\nimport org.springframework.data.domain.Page;\n\nimport java.util.List;\nimport org.springframework.security.access.prepost.PreAuthorize;\n@RestController\n@RequestMapping(\"/api/tasks\")\n@Tag(\n        name = \"Task Controller\",\n        description = \"CRUD APIs for Task Management\"\n)\n@PreAuthorize(\"hasAnyRole('USER','ADMIN')\")\npublic class TaskController {\n\n    private final TaskService taskService;\n\n    public TaskController(TaskService taskService) {\n        this.taskService = taskService;\n    }\n    @Operation(summary = \"Create a new Task\")\n    @PostMapping\n    public ResponseEntity<TaskResponse> createTask(\n            @Valid @RequestBody TaskRequest request) {\n\n        return new ResponseEntity<>(\n                taskService.createTask(request),\n                HttpStatus.CREATED\n        );\n\n    }\n\n    @Operation(summary = \"Get all Tasks\")\n    @GetMapping\n    public ResponseEntity<List<TaskResponse>> getAllTasks() {\n\n        return ResponseEntity.ok(\n                taskService.getAllTasks()\n        );\n\n    }\n\n    @Operation(summary = \"Get Task By Id\")\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<TaskResponse> getTaskById(\n            @PathVariable Long id) {\n\n        return ResponseEntity.ok(\n                taskService.getTaskById(id)\n        );\n\n    }\n    @Operation(summary = \"Update Task\")\n    @PutMapping(\"/{id}\")\n    public ResponseEntity<TaskResponse> updateTask(\n            @PathVariable Long id,\n            @Valid @RequestBody TaskRequest request) {\n\n        return ResponseEntity.ok(\n                taskService.updateTask(id, request)\n        );\n\n    }\n    @Operation(summary = \"Delete Task\")\n    @DeleteMapping(\"/{id}\")\n    public ResponseEntity<String> deleteTask(\n            @PathVariable Long id) {\n\n        taskService.deleteTask(id);\n\n        return ResponseEntity.ok(\"Task Deleted Successfully\");\n\n    }\n\n    @GetMapping(\"/status/{status}\")\n    public ResponseEntity<List<TaskResponse>> getByStatus(\n            @PathVariable Status status) {\n\n        return ResponseEntity.ok(\n                taskService.getTasksByStatus(status)\n        );\n\n    }\n\n    @GetMapping(\"/priority/{priority}\")\n    public ResponseEntity<List<TaskResponse>> getByPriority(\n            @PathVariable Priority priority) {\n\n        return ResponseEntity.ok(\n                taskService.getTasksByPriority(priority)\n        );\n\n    }\n\n    @GetMapping(\"/search\")\n    public ResponseEntity<List<TaskResponse>> searchTask(\n            @RequestParam String keyword) {\n\n        return ResponseEntity.ok(\n                taskService.searchTask(keyword)\n        );\n\n    }\n\n    @GetMapping(\"/page\")\n    public ResponseEntity<Page<TaskResponse>> getTasks(\n\n            @RequestParam(defaultValue = \"0\")\n            int page,\n\n            @RequestParam(defaultValue = \"5\")\n            int size,\n\n            @RequestParam(defaultValue = \"id\")\n            String sortBy\n\n    ) {\n\n        return ResponseEntity.ok(\n                taskService.getTasks(page, size, sortBy)\n        );\n\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/controller/TaskController.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskController.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.controller;\n\nimport com.example.taskmanager.dto.AuthResponse;\nimport com.example.taskmanager.dto.LoginRequest;\nimport com.example.taskmanager.dto.RegisterRequest;\nimport com.example.taskmanager.service.AuthService;\nimport io.swagger.v3.oas.annotations.Operation;\nimport io.swagger.v3.oas.annotations.tags.Tag;\nimport jakarta.validation.Valid;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/auth\")\n@Tag(\n        name = \"Authentication\",\n        description = \"User Registration and Login\"\n)\npublic class AuthController {\n\n    private final AuthService authService;\n\n    public AuthController(AuthService authService) {\n\n        this.authService = authService;\n\n    }\n    @Operation(summary = \"Register User\")\n    @PostMapping(\"/register\")\n    public ResponseEntity<String> register(\n\n            @Valid @RequestBody RegisterRequest request\n\n    ) {\n\n        return ResponseEntity.ok(\n\n                authService.register(request)\n\n        );\n\n    }\n\n    @Operation(summary = \"Login User\")\n    @PostMapping(\"/login\")\n    public ResponseEntity<AuthResponse> login(\n\n            @Valid @RequestBody LoginRequest request\n\n    ) {\n\n        return ResponseEntity.ok(\n\n                authService.login(request)\n\n        );\n\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/controller/AuthController.java",
+      "language": "java",
+      "type": "file",
+      "name": "AuthController.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.controller;\n\nimport com.example.taskmanager.entity.User;\nimport com.example.taskmanager.service.AdminService;\nimport io.swagger.v3.oas.annotations.Operation;\nimport io.swagger.v3.oas.annotations.tags.Tag;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.access.prepost.PreAuthorize;\nimport org.springframework.web.bind.annotation.*;\n\nimport java.util.List;\n\n@RestController\n@RequestMapping(\"/admin\")\n@Tag(\n        name = \"Admin APIs\",\n        description = \"Accessible only by ADMIN\"\n)\npublic class AdminController {\n\n    private final AdminService adminService;\n\n    public AdminController(AdminService adminService) {\n\n        this.adminService = adminService;\n\n    }\n\n    @Operation(summary = \"Get all users\")\n    @PreAuthorize(\"hasRole('ADMIN')\")\n    @GetMapping(\"/users\")\n    public ResponseEntity<List<User>> getUsers() {\n\n        return ResponseEntity.ok(\n                adminService.getAllUsers()\n        );\n\n    }\n\n    @Operation(summary = \"Delete user\")\n    @PreAuthorize(\"hasRole('ADMIN')\")\n    @DeleteMapping(\"/users/{id}\")\n    public ResponseEntity<String> deleteUser(\n\n            @PathVariable Long id\n\n    ) {\n\n        adminService.deleteUser(id);\n\n        return ResponseEntity.ok(\n                \"User deleted successfully\"\n        );\n\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/controller/AdminController.java",
+      "language": "java",
+      "type": "file",
+      "name": "AdminController.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.service;\n\nimport com.example.taskmanager.dto.AuthResponse;\nimport com.example.taskmanager.dto.LoginRequest;\nimport com.example.taskmanager.dto.RegisterRequest;\nimport com.example.taskmanager.entity.User;\nimport com.example.taskmanager.enums.Role;\nimport com.example.taskmanager.exception.EmailAlreadyExistsException;\nimport com.example.taskmanager.repository.UserRepository;\nimport com.example.taskmanager.security.JwtService;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class AuthService {\n\n    private static final Logger logger =\n            LoggerFactory.getLogger(AuthService.class);\n\n    private final UserRepository userRepository;\n    private final PasswordEncoder passwordEncoder;\n    private final JwtService jwtService;\n    private final AuthenticationManager authenticationManager;\n\n    public AuthService(\n            UserRepository userRepository,\n            PasswordEncoder passwordEncoder,\n            JwtService jwtService,\n            AuthenticationManager authenticationManager\n    ) {\n        this.userRepository = userRepository;\n        this.passwordEncoder = passwordEncoder;\n        this.jwtService = jwtService;\n        this.authenticationManager = authenticationManager;\n    }\n\n    /**\n     * Register a new user.\n     */\n    public String register(RegisterRequest request) {\n\n        if (userRepository.existsByEmail(request.getEmail())) {\n            throw new EmailAlreadyExistsException(\"Email already exists\");\n        }\n\n        User user = new User();\n\n        user.setName(request.getName());\n        user.setEmail(request.getEmail());\n        user.setPassword(passwordEncoder.encode(request.getPassword()));\n        user.setRole(Role.USER);\n\n        userRepository.save(user);\n\n        logger.info(\n                \"New user registered with email: {}\",\n                user.getEmail()\n        );\n\n        return \"User Registered Successfully\";\n    }\n\n    /**\n     * Authenticate user and generate JWT.\n     */\n    public AuthResponse login(LoginRequest request) {\n\n        authenticationManager.authenticate(\n                new UsernamePasswordAuthenticationToken(\n                        request.getEmail(),\n                        request.getPassword()\n                )\n        );\n\n        User dbUser = userRepository.findByEmail(request.getEmail())\n                .orElseThrow();\n\n        UserDetails userDetails =\n                org.springframework.security.core.userdetails.User.builder()\n                        .username(dbUser.getEmail())\n                        .password(dbUser.getPassword())\n                        .roles(dbUser.getRole().name())\n                        .build();\n\n        String token = jwtService.generateToken(userDetails);\n\n        logger.info(\n                \"User logged in successfully: {}\",\n                dbUser.getEmail()\n        );\n\n        return new AuthResponse(\n                token,\n                dbUser.getEmail(),\n                dbUser.getRole().name()\n        );\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/service/AuthService.java",
+      "language": "java",
+      "type": "file",
+      "name": "AuthService.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.service;\n\nimport com.example.taskmanager.entity.User;\nimport com.example.taskmanager.exception.ResourceNotFoundException;\nimport com.example.taskmanager.repository.UserRepository;\nimport org.springframework.stereotype.Service;\n\nimport java.util.List;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\n@Service\npublic class AdminService {\n\n    private final UserRepository userRepository;\n\n    public AdminService(UserRepository userRepository) {\n\n        this.userRepository = userRepository;\n\n    }\n    private static final Logger logger =\n            LoggerFactory.getLogger(AdminService.class);\n\n    /**\n     * Get all registered users\n     */\n    public List<User> getAllUsers() {\n\n        return userRepository.findAll();\n\n    }\n\n    /**\n     * Delete user\n     */\n    public void deleteUser(Long id) {\n\n        User user = userRepository.findById(id)\n\n                .orElseThrow(() ->\n                        new ResourceNotFoundException(\n                                \"User not found with id : \" + id\n                        ));\n\n        userRepository.delete(user);\n\n        logger.warn(\n                \"Admin deleted user {}\",\n                user.getEmail()\n        );\n\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/service/AdminService.java",
+      "language": "java",
+      "type": "file",
+      "name": "AdminService.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.service;\n\nimport com.example.taskmanager.dto.TaskRequest;\nimport com.example.taskmanager.dto.TaskResponse;\nimport com.example.taskmanager.entity.Task;\nimport com.example.taskmanager.entity.User;\nimport com.example.taskmanager.enums.Priority;\nimport com.example.taskmanager.enums.Status;\nimport com.example.taskmanager.exception.ResourceNotFoundException;\nimport com.example.taskmanager.mapper.TaskMapper;\nimport com.example.taskmanager.repository.TaskRepository;\nimport com.example.taskmanager.repository.UserRepository;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.domain.Sort;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.stereotype.Service;\n\nimport java.util.List;\n\n@Service\npublic class TaskService {\n\n    private static final Logger logger =\n            LoggerFactory.getLogger(TaskService.class);\n\n    private final TaskRepository taskRepository;\n    private final UserRepository userRepository;\n    private final TaskMapper taskMapper;\n\n    public TaskService(\n            TaskRepository taskRepository,\n            UserRepository userRepository,\n            TaskMapper taskMapper\n    ) {\n        this.taskRepository = taskRepository;\n        this.userRepository = userRepository;\n        this.taskMapper = taskMapper;\n    }\n\n    /**\n     * Returns the currently authenticated user.\n     */\n    private User getCurrentUser() {\n\n        Authentication authentication =\n                SecurityContextHolder.getContext().getAuthentication();\n\n        String email = authentication.getName();\n\n        return userRepository.findByEmail(email)\n                .orElseThrow(() ->\n                        new ResourceNotFoundException(\"User not found\"));\n    }\n\n    /**\n     * Create a new task.\n     */\n    public TaskResponse createTask(TaskRequest request) {\n\n        User user = getCurrentUser();\n\n        Task task = new Task();\n\n        task.setTitle(request.getTitle());\n        task.setDescription(request.getDescription());\n        task.setStatus(request.getStatus());\n        task.setPriority(request.getPriority());\n        task.setUser(user);\n\n        Task savedTask = taskRepository.save(task);\n\n        logger.info(\n                \"Task '{}' created by {}\",\n                savedTask.getTitle(),\n                user.getEmail()\n        );\n\n        return taskMapper.toResponse(savedTask);\n    }\n\n    /**\n     * Get all tasks of the logged-in user.\n     */\n    public List<TaskResponse> getAllTasks() {\n\n        User user = getCurrentUser();\n\n        return taskRepository.findByUser(user)\n                .stream()\n                .map(taskMapper::toResponse)\n                .toList();\n    }\n\n    /**\n     * Get task by ID.\n     */\n    public TaskResponse getTaskById(Long id) {\n\n        User user = getCurrentUser();\n\n        Task task = taskRepository.findByIdAndUser(id, user)\n                .orElseThrow(() ->\n                        new ResourceNotFoundException(\n                                \"Task not found with id : \" + id));\n\n        return taskMapper.toResponse(task);\n    }\n\n    /**\n     * Update task.\n     */\n    public TaskResponse updateTask(Long id, TaskRequest request) {\n\n        User user = getCurrentUser();\n\n        Task task = taskRepository.findByIdAndUser(id, user)\n                .orElseThrow(() ->\n                        new ResourceNotFoundException(\n                                \"Task not found with id : \" + id));\n\n        task.setTitle(request.getTitle());\n        task.setDescription(request.getDescription());\n        task.setStatus(request.getStatus());\n        task.setPriority(request.getPriority());\n\n        Task updatedTask = taskRepository.save(task);\n\n        logger.info(\n                \"Task {} updated by {}\",\n                updatedTask.getId(),\n                user.getEmail()\n        );\n\n        return taskMapper.toResponse(updatedTask);\n    }\n\n    /**\n     * Delete task.\n     */\n    public void deleteTask(Long id) {\n\n        User user = getCurrentUser();\n\n        Task task = taskRepository.findByIdAndUser(id, user)\n                .orElseThrow(() ->\n                        new ResourceNotFoundException(\n                                \"Task not found with id : \" + id));\n\n        logger.warn(\n                \"Task {} deleted by {}\",\n                task.getId(),\n                user.getEmail()\n        );\n\n        taskRepository.delete(task);\n    }\n\n    /**\n     * Filter tasks by status.\n     */\n    public List<TaskResponse> getTasksByStatus(Status status) {\n\n        User user = getCurrentUser();\n\n        return taskRepository.findByUserAndStatus(user, status)\n                .stream()\n                .map(taskMapper::toResponse)\n                .toList();\n    }\n\n    /**\n     * Filter tasks by priority.\n     */\n    public List<TaskResponse> getTasksByPriority(Priority priority) {\n\n        User user = getCurrentUser();\n\n        return taskRepository.findByUserAndPriority(user, priority)\n                .stream()\n                .map(taskMapper::toResponse)\n                .toList();\n    }\n\n    /**\n     * Search tasks by title.\n     */\n    public List<TaskResponse> searchTask(String keyword) {\n\n        User user = getCurrentUser();\n\n        return taskRepository.findByUserAndTitleContainingIgnoreCase(user, keyword)\n                .stream()\n                .map(taskMapper::toResponse)\n                .toList();\n    }\n\n    /**\n     * Get paginated tasks.\n     */\n    public Page<TaskResponse> getTasks(\n            int page,\n            int size,\n            String sortBy\n    ) {\n\n        User user = getCurrentUser();\n\n        Pageable pageable = PageRequest.of(\n                page,\n                size,\n                Sort.by(sortBy)\n        );\n\n        return taskRepository.findByUser(user, pageable)\n                .map(taskMapper::toResponse);\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/service/TaskService.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskService.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.config;\n\nimport io.swagger.v3.oas.models.ExternalDocumentation;\nimport io.swagger.v3.oas.models.OpenAPI;\nimport io.swagger.v3.oas.models.Components;\nimport io.swagger.v3.oas.models.info.Contact;\nimport io.swagger.v3.oas.models.info.Info;\nimport io.swagger.v3.oas.models.info.License;\nimport io.swagger.v3.oas.models.security.SecurityRequirement;\nimport io.swagger.v3.oas.models.security.SecurityScheme;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\n\n@Configuration\npublic class SwaggerConfig {\n\n    @Bean\n    public OpenAPI taskManagerOpenAPI() {\n\n        final String securitySchemeName = \"Bearer Authentication\";\n\n        return new OpenAPI()\n\n                .info(new Info()\n\n                        .title(\"Task Manager REST API\")\n\n                        .description(\"Task Management System built using Spring Boot, PostgreSQL, Spring Data JPA and JWT Authentication.\")\n\n                        .version(\"1.0\")\n\n                        .contact(new Contact()\n\n                                .name(\"Bhumika Yadav\")\n\n                                .email(\"yadavbhumika026@gmail.com\")\n\n                                .url(\"https://github.com/BhumikaTechHub\")\n\n                        )\n\n                        .license(new License()\n\n                                .name(\"MIT License\")\n\n                                .url(\"https://opensource.org/licenses/MIT\")\n\n                        )\n                )\n\n//                .externalDocs(\n//\n//                        new ExternalDocumentation()\n//\n//                                .description(\"Project Repository\")\n//\n//                                .url(\"https://github.com/yourusername/taskmanager\")\n//\n//                )\n\n                .addSecurityItem(\n                        new SecurityRequirement().addList(securitySchemeName)\n                )\n\n                .components(\n                        new Components()\n                                .addSecuritySchemes(\n                                        securitySchemeName,\n                                        new SecurityScheme()\n\n                                                .name(securitySchemeName)\n\n                                                .type(SecurityScheme.Type.HTTP)\n\n                                                .scheme(\"bearer\")\n\n                                                .bearerFormat(\"JWT\")\n                                )\n                );\n\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/config/SwaggerConfig.java",
+      "language": "java",
+      "type": "file",
+      "name": "SwaggerConfig.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.repository;\n\nimport com.example.taskmanager.entity.Task;\nimport com.example.taskmanager.entity.User;\nimport com.example.taskmanager.enums.Priority;\nimport com.example.taskmanager.enums.Status;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.jpa.repository.JpaRepository;\n\nimport java.util.List;\nimport java.util.Optional;\n\npublic interface TaskRepository extends JpaRepository<Task, Long> {\n\n    // Get all tasks of a user\n    List<Task> findByUser(User user);\n\n    // Get a task by id that belongs to a user\n    Optional<Task> findByIdAndUser(Long id, User user);\n\n    // Filter by status\n    List<Task> findByUserAndStatus(User user, Status status);\n\n    // Filter by priority\n    List<Task> findByUserAndPriority(User user, Priority priority);\n\n    // Search by title\n    List<Task> findByUserAndTitleContainingIgnoreCase(\n            User user,\n            String keyword\n    );\n\n    // Pagination & Sorting\n    Page<Task> findByUser(\n            User user,\n            Pageable pageable\n    );\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/repository/TaskRepository.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskRepository.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.repository;\n\nimport com.example.taskmanager.entity.User;\nimport org.springframework.data.jpa.repository.JpaRepository;\n\nimport java.util.Optional;\n\npublic interface UserRepository\n        extends JpaRepository<User, Long> {\n\n    Optional<User> findByEmail(String email);\n\n    boolean existsByEmail(String email);\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/repository/UserRepository.java",
+      "language": "java",
+      "type": "file",
+      "name": "UserRepository.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.exception;\n\npublic class UnauthorizedException extends RuntimeException {\n\n    public UnauthorizedException(String message) {\n        super(message);\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/exception/UnauthorizedException.java",
+      "language": "java",
+      "type": "file",
+      "name": "UnauthorizedException.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.exception;\n\npublic class ResourceNotFoundException extends RuntimeException {\n\n    public ResourceNotFoundException(String message) {\n        super(message);\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/exception/ResourceNotFoundException.java",
+      "language": "java",
+      "type": "file",
+      "name": "ResourceNotFoundException.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.exception;\n\nimport jakarta.servlet.http.HttpServletRequest;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.authentication.BadCredentialsException;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\nimport java.time.LocalDateTime;\n\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    private static final Logger logger =\n            LoggerFactory.getLogger(GlobalExceptionHandler.class);\n\n    private ApiErrorResponse buildError(\n            HttpStatus status,\n            String message,\n            HttpServletRequest request\n    ) {\n\n        return new ApiErrorResponse(\n                LocalDateTime.now(),\n                status.value(),\n                status.getReasonPhrase(),\n                message,\n                request.getRequestURI()\n        );\n    }\n\n    @ExceptionHandler(ResourceNotFoundException.class)\n    public ResponseEntity<ApiErrorResponse> handleResourceNotFound(\n            ResourceNotFoundException ex,\n            HttpServletRequest request\n    ) {\n\n        logger.warn(\n                \"Resource not found: {} | Path: {}\",\n                ex.getMessage(),\n                request.getRequestURI()\n        );\n\n        return new ResponseEntity<>(\n                buildError(\n                        HttpStatus.NOT_FOUND,\n                        ex.getMessage(),\n                        request\n                ),\n                HttpStatus.NOT_FOUND\n        );\n    }\n\n    @ExceptionHandler(EmailAlreadyExistsException.class)\n    public ResponseEntity<ApiErrorResponse> handleEmailAlreadyExists(\n            EmailAlreadyExistsException ex,\n            HttpServletRequest request\n    ) {\n\n        logger.warn(\n                \"Registration failed: {} | Path: {}\",\n                ex.getMessage(),\n                request.getRequestURI()\n        );\n\n        return new ResponseEntity<>(\n                buildError(\n                        HttpStatus.CONFLICT,\n                        ex.getMessage(),\n                        request\n                ),\n                HttpStatus.CONFLICT\n        );\n    }\n\n    @ExceptionHandler(BadCredentialsException.class)\n    public ResponseEntity<ApiErrorResponse> handleBadCredentials(\n            BadCredentialsException ex,\n            HttpServletRequest request\n    ) {\n\n        logger.warn(\n                \"Authentication failed for request: {}\",\n                request.getRequestURI()\n        );\n\n        return new ResponseEntity<>(\n                buildError(\n                        HttpStatus.UNAUTHORIZED,\n                        \"Invalid email or password\",\n                        request\n                ),\n                HttpStatus.UNAUTHORIZED\n        );\n    }\n\n    @ExceptionHandler(MethodArgumentNotValidException.class)\n    public ResponseEntity<ApiErrorResponse> handleValidation(\n            MethodArgumentNotValidException ex,\n            HttpServletRequest request\n    ) {\n\n        String error = ex.getBindingResult()\n                .getFieldError()\n                .getDefaultMessage();\n\n        logger.warn(\n                \"Validation failed: {} | Path: {}\",\n                error,\n                request.getRequestURI()\n        );\n\n        return new ResponseEntity<>(\n                buildError(\n                        HttpStatus.BAD_REQUEST,\n                        error,\n                        request\n                ),\n                HttpStatus.BAD_REQUEST\n        );\n    }\n\n    @ExceptionHandler(Exception.class)\n    public ResponseEntity<ApiErrorResponse> handleException(\n            Exception ex,\n            HttpServletRequest request\n    ) {\n\n        logger.error(\n                \"Unexpected exception occurred while processing request: {}\",\n                request.getRequestURI(),\n                ex\n        );\n\n        return new ResponseEntity<>(\n                buildError(\n                        HttpStatus.INTERNAL_SERVER_ERROR,\n                        \"An unexpected error occurred\",\n                        request\n                ),\n                HttpStatus.INTERNAL_SERVER_ERROR\n        );\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/exception/GlobalExceptionHandler.java",
+      "language": "java",
+      "type": "file",
+      "name": "GlobalExceptionHandler.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.exception;\n\nimport java.time.LocalDateTime;\n\npublic class ApiErrorResponse {\n\n    private LocalDateTime timestamp;\n\n    private int status;\n\n    private String error;\n\n    private String message;\n\n    private String path;\n\n    public ApiErrorResponse() {\n    }\n\n    public ApiErrorResponse(\n            LocalDateTime timestamp,\n            int status,\n            String error,\n            String message,\n            String path\n    ) {\n        this.timestamp = timestamp;\n        this.status = status;\n        this.error = error;\n        this.message = message;\n        this.path = path;\n    }\n\n    public LocalDateTime getTimestamp() {\n        return timestamp;\n    }\n\n    public void setTimestamp(LocalDateTime timestamp) {\n        this.timestamp = timestamp;\n    }\n\n    public int getStatus() {\n        return status;\n    }\n\n    public void setStatus(int status) {\n        this.status = status;\n    }\n\n    public String getError() {\n        return error;\n    }\n\n    public void setError(String error) {\n        this.error = error;\n    }\n\n    public String getMessage() {\n        return message;\n    }\n\n    public void setMessage(String message) {\n        this.message = message;\n    }\n\n    public String getPath() {\n        return path;\n    }\n\n    public void setPath(String path) {\n        this.path = path;\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/exception/ApiErrorResponse.java",
+      "language": "java",
+      "type": "file",
+      "name": "ApiErrorResponse.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.exception;\n\npublic class EmailAlreadyExistsException extends RuntimeException {\n\n    public EmailAlreadyExistsException(String message) {\n        super(message);\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/exception/EmailAlreadyExistsException.java",
+      "language": "java",
+      "type": "file",
+      "name": "EmailAlreadyExistsException.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.enums;\n\npublic enum Role {\n\n    USER,\n    ADMIN\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/enums/Role.java",
+      "language": "java",
+      "type": "file",
+      "name": "Role.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.enums;\n\npublic enum Status {\n\n    PENDING,\n    IN_PROGRESS,\n    COMPLETED\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/enums/Status.java",
+      "language": "java",
+      "type": "file",
+      "name": "Status.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.enums;\n\npublic enum Priority {\n\n    LOW,\n    MEDIUM,\n    HIGH\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/enums/Priority.java",
+      "language": "java",
+      "type": "file",
+      "name": "Priority.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.dto;\n\nimport jakarta.validation.constraints.Email;\nimport jakarta.validation.constraints.NotBlank;\n\npublic class LoginRequest {\n\n    @Email(message = \"Invalid Email\")\n    @NotBlank(message = \"Email is required\")\n    private String email;\n\n    @NotBlank(message = \"Password is required\")\n    private String password;\n\n    public LoginRequest() {\n    }\n\n    public String getEmail() {\n        return email;\n    }\n\n    public void setEmail(String email) {\n        this.email = email;\n    }\n\n    public String getPassword() {\n        return password;\n    }\n\n    public void setPassword(String password) {\n        this.password = password;\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/dto/LoginRequest.java",
+      "language": "java",
+      "type": "file",
+      "name": "LoginRequest.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.dto;\n\nimport jakarta.validation.constraints.Email;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Size;\n\npublic class RegisterRequest {\n\n    @NotBlank(message = \"Name is required\")\n    private String name;\n\n    @Email(message = \"Invalid Email\")\n    @NotBlank(message = \"Email is required\")\n    private String email;\n\n    @NotBlank(message = \"Password is required\")\n    @Size(min = 8, max = 20, message = \"Password must be between 8 and 20 characters\")\n    private String password;\n\n    public RegisterRequest() {\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public String getEmail() {\n        return email;\n    }\n\n    public void setEmail(String email) {\n        this.email = email;\n    }\n\n    public String getPassword() {\n        return password;\n    }\n\n    public void setPassword(String password) {\n        this.password = password;\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/dto/RegisterRequest.java",
+      "language": "java",
+      "type": "file",
+      "name": "RegisterRequest.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.dto;\n\nimport com.example.taskmanager.enums.Priority;\nimport com.example.taskmanager.enums.Status;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.NotNull;\n\npublic class TaskRequest {\n\n    @NotBlank(message = \"Title cannot be empty\")\n    private String title;\n\n    @NotBlank(message = \"Description cannot be empty\")\n    private String description;\n\n    @NotNull(message = \"Status is required\")\n    private Status status;\n\n    @NotNull(message = \"Priority is required\")\n    private Priority priority;\n\n    public TaskRequest() {\n    }\n\n    public String getTitle() {\n        return title;\n    }\n\n    public void setTitle(String title) {\n        this.title = title;\n    }\n\n    public String getDescription() {\n        return description;\n    }\n\n    public void setDescription(String description) {\n        this.description = description;\n    }\n\n    public Status getStatus() {\n        return status;\n    }\n\n    public void setStatus(Status status) {\n        this.status = status;\n    }\n\n    public Priority getPriority() {\n        return priority;\n    }\n\n    public void setPriority(Priority priority) {\n        this.priority = priority;\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/dto/TaskRequest.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskRequest.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.dto;\n\npublic class AuthResponse {\n\n    private String token;\n    private String email;\n    private String role;\n\n    public AuthResponse() {\n    }\n\n    public AuthResponse(String token, String email, String role) {\n        this.token = token;\n        this.email = email;\n        this.role = role;\n    }\n\n    public String getToken() {\n        return token;\n    }\n\n    public void setToken(String token) {\n        this.token = token;\n    }\n\n    public String getEmail() {\n        return email;\n    }\n\n    public void setEmail(String email) {\n        this.email = email;\n    }\n\n    public String getRole() {\n        return role;\n    }\n\n    public void setRole(String role) {\n        this.role = role;\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/dto/AuthResponse.java",
+      "language": "java",
+      "type": "file",
+      "name": "AuthResponse.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.dto;\n\nimport com.example.taskmanager.enums.Priority;\nimport com.example.taskmanager.enums.Status;\n\npublic class TaskResponse {\n\n    private Long id;\n\n    private String title;\n\n    private String description;\n\n    private Status status;\n\n    private Priority priority;\n    private String ownerEmail;\n\n    public TaskResponse() {\n    }\n\n    public TaskResponse(Long id,\n                        String title,\n                        String description,\n                        Status status,\n                        Priority priority, String ownerEmail) {\n\n        this.id = id;\n        this.title = title;\n        this.description = description;\n        this.status = status;\n        this.priority = priority;\n        this.ownerEmail = ownerEmail;\n\n    }\n\n    public Long getId() {\n        return id;\n    }\n\n    public void setId(Long id) {\n        this.id = id;\n    }\n\n    public String getTitle() {\n        return title;\n    }\n\n    public void setTitle(String title) {\n        this.title = title;\n    }\n\n    public String getDescription() {\n        return description;\n    }\n\n    public void setDescription(String description) {\n        this.description = description;\n    }\n\n    public Status getStatus() {\n        return status;\n    }\n\n    public void setStatus(Status status) {\n        this.status = status;\n    }\n\n    public String getOwnerEmail() {\n        return ownerEmail;\n    }\n\n    public void setOwnerEmail(String ownerEmail) {\n        this.ownerEmail = ownerEmail;\n    }\n\n    public Priority getPriority() {\n        return priority;\n    }\n\n    public void setPriority(Priority priority) {\n        this.priority = priority;\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/dto/TaskResponse.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskResponse.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.security;\n\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.ServletException;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport org.springframework.lang.NonNull;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.core.userdetails.UserDetailsService;\nimport org.springframework.security.web.authentication.WebAuthenticationDetailsSource;\nimport org.springframework.stereotype.Component;\nimport org.springframework.web.filter.OncePerRequestFilter;\n\nimport java.io.IOException;\n\n@Component\npublic class JwtAuthenticationFilter extends OncePerRequestFilter {\n\n    private final JwtService jwtService;\n    private final UserDetailsService userDetailsService;\n\n    public JwtAuthenticationFilter(\n            JwtService jwtService,\n            UserDetailsService userDetailsService\n    ) {\n        this.jwtService = jwtService;\n        this.userDetailsService = userDetailsService;\n    }\n\n    @Override\n    protected void doFilterInternal(\n            @NonNull HttpServletRequest request,\n            @NonNull HttpServletResponse response,\n            @NonNull FilterChain filterChain\n    ) throws ServletException, IOException {\n\n        final String authHeader = request.getHeader(\"Authorization\");\n\n        if (authHeader == null || !authHeader.startsWith(\"Bearer \")) {\n            filterChain.doFilter(request, response);\n            return;\n        }\n\n        String jwt = authHeader.substring(7);\n\n        String email = jwtService.extractUsername(jwt);\n\n        if (email != null &&\n                SecurityContextHolder.getContext().getAuthentication() == null) {\n\n            UserDetails userDetails =\n                    userDetailsService.loadUserByUsername(email);\n\n            // \u2705 Fixed here\n            if (jwtService.isTokenValid(jwt, userDetails)) {\n\n                UsernamePasswordAuthenticationToken authToken =\n                        new UsernamePasswordAuthenticationToken(\n                                userDetails,\n                                null,\n                                userDetails.getAuthorities()\n                        );\n\n                authToken.setDetails(\n                        new WebAuthenticationDetailsSource()\n                                .buildDetails(request)\n                );\n\n                SecurityContextHolder.getContext()\n                        .setAuthentication(authToken);\n            }\n        }\n\n        filterChain.doFilter(request, response);\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/security/JwtAuthenticationFilter.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtAuthenticationFilter.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.security;\n\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.SignatureAlgorithm;\nimport io.jsonwebtoken.io.Decoders;\nimport io.jsonwebtoken.security.Keys;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.stereotype.Service;\n\nimport java.security.Key;\nimport java.util.Date;\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.function.Function;\n\n@Service\npublic class JwtService {\n\n    @Value(\"${jwt.secret}\")\n    private String secret;\n\n    public String extractUsername(String token) {\n        return extractClaim(token, Claims::getSubject);\n    }\n\n    public <T> T extractClaim(\n            String token,\n            Function<Claims, T> claimsResolver\n    ) {\n        final Claims claims = extractAllClaims(token);\n        return claimsResolver.apply(claims);\n    }\n\n    public String generateToken(UserDetails userDetails) {\n\n        return generateToken(new HashMap<>(), userDetails);\n\n    }\n\n    public String generateToken(\n            Map<String, Object> extraClaims,\n            UserDetails userDetails\n    ) {\n\n        return Jwts.builder()\n\n                .setClaims(extraClaims)\n\n                .setSubject(userDetails.getUsername())\n\n                .setIssuedAt(new Date())\n\n                .setExpiration(\n                        new Date(\n                                System.currentTimeMillis()\n                                        + 1000 * 60 * 60 * 24\n                        )\n                )\n\n                .signWith(getSignKey(), SignatureAlgorithm.HS256)\n\n                .compact();\n\n    }\n\n    public boolean isTokenValid(\n            String token,\n            UserDetails userDetails\n    ) {\n\n        final String username = extractUsername(token);\n\n        return username.equals(userDetails.getUsername())\n                && !isTokenExpired(token);\n\n    }\n\n    private boolean isTokenExpired(String token) {\n\n        return extractExpiration(token).before(new Date());\n\n    }\n\n    private Date extractExpiration(String token) {\n\n        return extractClaim(token, Claims::getExpiration);\n\n    }\n\n    private Claims extractAllClaims(String token) {\n\n        return Jwts.parserBuilder()\n\n                .setSigningKey(getSignKey())\n\n                .build()\n\n                .parseClaimsJws(token)\n\n                .getBody();\n\n    }\n\n    private Key getSignKey() {\n\n        byte[] keyBytes = Decoders.BASE64.decode(secret);\n\n        return Keys.hmacShaKeyFor(keyBytes);\n\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/security/JwtService.java",
+      "language": "java",
+      "type": "file",
+      "name": "JwtService.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.security;\n\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.authentication.AuthenticationProvider;\nimport org.springframework.security.authentication.dao.DaoAuthenticationProvider;\nimport org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;\nimport org.springframework.security.config.annotation.web.builders.HttpSecurity;\nimport org.springframework.security.config.http.SessionCreationPolicy;\nimport org.springframework.security.core.userdetails.UserDetailsService;\nimport org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.security.web.SecurityFilterChain;\nimport org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;\nimport org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;\n@Configuration\n\n@EnableMethodSecurity\npublic class SecurityConfig {\n\n    private final UserDetailsService userDetailsService;\n    private final JwtAuthenticationFilter jwtAuthenticationFilter;\n\n    public SecurityConfig(\n            UserDetailsService userDetailsService,\n            JwtAuthenticationFilter jwtAuthenticationFilter\n    ) {\n        this.userDetailsService = userDetailsService;\n        this.jwtAuthenticationFilter = jwtAuthenticationFilter;\n    }\n\n    @Bean\n    public SecurityFilterChain securityFilterChain(HttpSecurity http)\n            throws Exception {\n\n        http\n                .csrf(csrf -> csrf.disable())\n\n                .sessionManagement(session ->\n                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)\n                )\n\n                .authorizeHttpRequests(auth -> auth\n                        .requestMatchers(\n\n                                \"/auth/**\",\n\n                                \"/swagger-ui/**\",\n\n                                \"/swagger-ui.html\",\n\n                                \"/v3/api-docs/**\",\n\n                                \"/api-docs/**\"\n\n                        )\n                        .permitAll()\n                        .anyRequest()\n                        .authenticated()\n                )\n\n                .authenticationProvider(authenticationProvider())\n\n                .addFilterBefore(\n                        jwtAuthenticationFilter,\n                        UsernamePasswordAuthenticationFilter.class\n                );\n\n        return http.build();\n    }\n\n    @Bean\n    public AuthenticationProvider authenticationProvider() {\n\n        DaoAuthenticationProvider provider =\n                new DaoAuthenticationProvider();\n\n        provider.setUserDetailsService(userDetailsService);\n        provider.setPasswordEncoder(passwordEncoder());\n\n        return provider;\n    }\n\n    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n\n    @Bean\n    public AuthenticationManager authenticationManager(\n            AuthenticationConfiguration configuration)\n            throws Exception {\n\n        return configuration.getAuthenticationManager();\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/security/SecurityConfig.java",
+      "language": "java",
+      "type": "file",
+      "name": "SecurityConfig.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.security;\n\nimport com.example.taskmanager.entity.User;\nimport com.example.taskmanager.repository.UserRepository;\nimport org.springframework.security.core.userdetails.*;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class CustomUserDetailsService implements UserDetailsService {\n\n    private final UserRepository userRepository;\n\n    public CustomUserDetailsService(UserRepository userRepository) {\n        this.userRepository = userRepository;\n    }\n\n    @Override\n    public UserDetails loadUserByUsername(String email)\n            throws UsernameNotFoundException {\n\n        User user = userRepository.findByEmail(email)\n                .orElseThrow(() ->\n                        new UsernameNotFoundException(\"User not found\"));\n\n        return org.springframework.security.core.userdetails.User\n                .builder()\n                .username(user.getEmail())\n                .password(user.getPassword())\n                .roles(user.getRole().name())\n                .build();\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/security/CustomUserDetailsService.java",
+      "language": "java",
+      "type": "file",
+      "name": "CustomUserDetailsService.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.mapper;\n\nimport com.example.taskmanager.dto.TaskResponse;\nimport com.example.taskmanager.entity.Task;\nimport org.springframework.stereotype.Component;\n\n@Component\npublic class TaskMapper {\n\n    public TaskResponse toResponse(Task task) {\n\n        TaskResponse response = new TaskResponse();\n\n        response.setId(task.getId());\n        response.setTitle(task.getTitle());\n        response.setDescription(task.getDescription());\n        response.setStatus(task.getStatus());\n        response.setPriority(task.getPriority());\n\n        if (task.getUser() != null) {\n            response.setOwnerEmail(task.getUser().getEmail());\n        }\n\n        return response;\n    }\n\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/mapper/TaskMapper.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskMapper.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.entity;\n\nimport com.example.taskmanager.enums.Role;\nimport jakarta.persistence.*;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n@Entity\n@Table(name = \"users\")\npublic class User {\n\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Column(nullable = false)\n    private String name;\n\n    @Column(nullable = false, unique = true)\n    private String email;\n\n    @Column(nullable = false)\n    private String password;\n\n    @Enumerated(EnumType.STRING)\n    @Column(nullable = false)\n    private Role role;\n\n    @OneToMany(\n            mappedBy = \"user\",\n            cascade = CascadeType.ALL,\n            orphanRemoval = true,\n            fetch = FetchType.LAZY\n    )\n    private List<Task> tasks = new ArrayList<>();\n\n    public User() {\n    }\n\n    public User(Long id,\n                String name,\n                String email,\n                String password,\n                Role role) {\n\n        this.id = id;\n        this.name = name;\n        this.email = email;\n        this.password = password;\n        this.role = role;\n\n    }\n\n    public Long getId() {\n        return id;\n    }\n\n    public void setId(Long id) {\n        this.id = id;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public String getEmail() {\n        return email;\n    }\n\n    public void setEmail(String email) {\n        this.email = email;\n    }\n\n    public String getPassword() {\n        return password;\n    }\n\n    public void setPassword(String password) {\n        this.password = password;\n    }\n\n    public Role getRole() {\n        return role;\n    }\n\n    public void setRole(Role role) {\n        this.role = role;\n    }\n\n    public List<Task> getTasks() {\n        return tasks;\n    }\n\n    public void setTasks(List<Task> tasks) {\n        this.tasks = tasks;\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/entity/User.java",
+      "language": "java",
+      "type": "file",
+      "name": "User.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.entity;\n\nimport com.example.taskmanager.enums.Priority;\nimport com.example.taskmanager.enums.Status;\nimport com.fasterxml.jackson.annotation.JsonIgnore;\nimport jakarta.persistence.*;\n\n@Entity\n@Table(name = \"tasks\")\npublic class Task {\n\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Column(nullable = false)\n    private String title;\n\n    @Column(nullable = false)\n    private String description;\n\n    @Enumerated(EnumType.STRING)\n    @Column(nullable = false)\n    private Status status;\n\n    @Enumerated(EnumType.STRING)\n    @Column(nullable = false)\n    private Priority priority;\n\n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"user_id\", nullable=false )\n    @JsonIgnore\n    private User user;\n\n    public Task() {\n    }\n\n    public Task(Long id,\n                String title,\n                String description,\n                Status status,\n                Priority priority) {\n\n        this.id = id;\n        this.title = title;\n        this.description = description;\n        this.status = status;\n        this.priority = priority;\n\n    }\n\n    public Long getId() {\n        return id;\n    }\n\n    public void setId(Long id) {\n        this.id = id;\n    }\n\n    public String getTitle() {\n        return title;\n    }\n\n    public void setTitle(String title) {\n        this.title = title;\n    }\n\n    public String getDescription() {\n        return description;\n    }\n\n    public void setDescription(String description) {\n        this.description = description;\n    }\n\n    public Status getStatus() {\n        return status;\n    }\n\n    public void setStatus(Status status) {\n        this.status = status;\n    }\n\n    public Priority getPriority() {\n        return priority;\n    }\n\n    public void setPriority(Priority priority) {\n        this.priority = priority;\n    }\n\n    public User getUser() {\n        return user;\n    }\n\n    public void setUser(User user) {\n        this.user = user;\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/main/java/com/example/taskmanager/entity/Task.java",
+      "language": "java",
+      "type": "file",
+      "name": "Task.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.boot.test.context.SpringBootTest;\n\n@SpringBootTest\nclass TaskmanagerApplicationTests {\n\n\t@Test\n\tvoid contextLoads() {\n\t}\n\n}\n",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/test/java/com/example/taskmanager/TaskmanagerApplicationTests.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskmanagerApplicationTests.java",
+      "line": 1
+    }
+  },
+  {
+    "document": "package com.example.taskmanager.service;\n\nimport com.example.taskmanager.dto.TaskRequest;\nimport com.example.taskmanager.dto.TaskResponse;\nimport com.example.taskmanager.entity.Task;\nimport com.example.taskmanager.entity.User;\nimport com.example.taskmanager.enums.Priority;\nimport com.example.taskmanager.enums.Status;\nimport com.example.taskmanager.mapper.TaskMapper;\nimport com.example.taskmanager.repository.TaskRepository;\nimport com.example.taskmanager.repository.UserRepository;\n\nimport org.junit.jupiter.api.BeforeEach;\nimport org.junit.jupiter.api.Test;\n\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.MockitoAnnotations;\n\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContext;\nimport org.springframework.security.core.context.SecurityContextHolder;\n\nimport java.util.Optional;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.*;\n\npublic class TaskServiceTest {\n\n    @Mock\n    private TaskRepository taskRepository;\n\n    @Mock\n    private UserRepository userRepository;\n\n    @Mock\n    private TaskMapper taskMapper;\n\n    @InjectMocks\n    private TaskService taskService;\n\n    @BeforeEach\n    void setup() {\n        MockitoAnnotations.openMocks(this);\n    }\n\n    @Test\n    void shouldCreateTask() {\n\n        // Arrange\n\n        TaskRequest request = new TaskRequest();\n        request.setTitle(\"Learn Spring\");\n        request.setDescription(\"Practice\");\n        request.setStatus(Status.PENDING);\n        request.setPriority(Priority.HIGH);\n\n        User user = new User();\n        user.setId(1L);\n        user.setEmail(\"abc@gmail.com\");\n\n        Task task = new Task();\n        task.setId(1L);\n        task.setTitle(request.getTitle());\n        task.setDescription(request.getDescription());\n        task.setStatus(request.getStatus());\n        task.setPriority(request.getPriority());\n        task.setUser(user);\n\n        TaskResponse response = new TaskResponse(\n                1L,\n                \"Learn Spring\",\n                \"Practice\",\n                Status.PENDING,\n                Priority.HIGH,\n                \"abc@gmail.com\"\n        );\n\n        when(userRepository.findByEmail(\"abc@gmail.com\"))\n                .thenReturn(Optional.of(user));\n\n        when(taskRepository.save(any(Task.class)))\n                .thenReturn(task);\n\n        when(taskMapper.toResponse(task))\n                .thenReturn(response);\n\n        Authentication authentication = mock(Authentication.class);\n        when(authentication.getName())\n                .thenReturn(\"abc@gmail.com\");\n\n        SecurityContext securityContext = mock(SecurityContext.class);\n        when(securityContext.getAuthentication())\n                .thenReturn(authentication);\n\n        SecurityContextHolder.setContext(securityContext);\n\n        // Act\n\n        TaskResponse result = taskService.createTask(request);\n\n        // Assert\n\n        assertEquals(\"Learn Spring\", result.getTitle());\n        assertEquals(Status.PENDING, result.getStatus());\n        assertEquals(Priority.HIGH, result.getPriority());\n        assertEquals(\"abc@gmail.com\", result.getOwnerEmail());\n\n        verify(taskRepository, times(1)).save(any(Task.class));\n        verify(taskMapper, times(1)).toResponse(task);\n    }\n}",
+    "metadata": {
+      "repository": "gh_bhumikatechhub_task-manager",
+      "file": "src/test/java/com/example/taskmanager/service/TaskServiceTest.java",
+      "language": "java",
+      "type": "file",
+      "name": "TaskServiceTest.java",
+      "line": 1
+    }
+  }
+]

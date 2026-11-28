@@ -1,0 +1,656 @@
+[
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+    "imports": [
+      "time",
+      "datetime"
+    ],
+    "classes": [
+      {
+        "name": "OrderDiscountService",
+        "line": 21
+      }
+    ],
+    "functions": [
+      {
+        "name": "watch_test",
+        "line": 5,
+        "arguments": [],
+        "class": null
+      },
+      {
+        "name": "apply_discount",
+        "line": 22,
+        "arguments": [
+          "self",
+          "total"
+        ],
+        "class": "OrderDiscountService"
+      }
+    ],
+    "calls": [
+      {
+        "name": "print",
+        "called_from": "watch_test",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 6,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      },
+      {
+        "name": "now",
+        "called_from": "watch_test",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 8,
+        "call_type": "attribute",
+        "expression": "datetime.now",
+        "receiver": "datetime"
+      },
+      {
+        "name": "print",
+        "called_from": "watch_test",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 9,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      },
+      {
+        "name": "print",
+        "called_from": "watch_test",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 12,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      },
+      {
+        "name": "watch_test",
+        "called_from": null,
+        "called_from_line": null,
+        "called_from_class": null,
+        "line": 17,
+        "call_type": "direct",
+        "expression": "watch_test",
+        "receiver": null
+      },
+      {
+        "name": "print",
+        "called_from": null,
+        "called_from_line": null,
+        "called_from_class": null,
+        "line": 18,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [
+      {
+        "type": "import",
+        "module": "time",
+        "name": null,
+        "alias": null,
+        "line": 1,
+        "level": 0
+      },
+      {
+        "type": "from_import",
+        "module": "datetime",
+        "name": "datetime",
+        "alias": null,
+        "line": 2,
+        "level": 0
+      }
+    ],
+    "instantiations": [
+      {
+        "variable": "current_time",
+        "class_name": "datetime.now",
+        "line": 8,
+        "scope_function": "watch_test",
+        "scope_class": null
+      },
+      {
+        "variable": "result",
+        "class_name": "watch_test",
+        "line": 17,
+        "scope_function": null,
+        "scope_class": null
+      }
+    ],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+    "imports": [
+      "payment",
+      "database",
+      "notification"
+    ],
+    "classes": [
+      {
+        "name": "OrderService",
+        "line": 6
+      }
+    ],
+    "functions": [
+      {
+        "name": "create_order",
+        "line": 8,
+        "arguments": [
+          "self",
+          "customer",
+          "product"
+        ],
+        "class": "OrderService"
+      },
+      {
+        "name": "cancel_order",
+        "line": 14,
+        "arguments": [
+          "order_id"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "save_order",
+        "called_from": "create_order",
+        "called_from_line": 8,
+        "called_from_class": "OrderService",
+        "line": 9,
+        "call_type": "direct",
+        "expression": "save_order",
+        "receiver": null
+      },
+      {
+        "name": "process_payment",
+        "called_from": "create_order",
+        "called_from_line": 8,
+        "called_from_class": "OrderService",
+        "line": 10,
+        "call_type": "direct",
+        "expression": "process_payment",
+        "receiver": null
+      },
+      {
+        "name": "send_notification",
+        "called_from": "create_order",
+        "called_from_line": 8,
+        "called_from_class": "OrderService",
+        "line": 11,
+        "call_type": "direct",
+        "expression": "send_notification",
+        "receiver": null
+      },
+      {
+        "name": "print",
+        "called_from": "cancel_order",
+        "called_from_line": 14,
+        "called_from_class": null,
+        "line": 15,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [
+      {
+        "type": "from_import",
+        "module": "payment",
+        "name": "process_payment",
+        "alias": null,
+        "line": 1,
+        "level": 0
+      },
+      {
+        "type": "from_import",
+        "module": "database",
+        "name": "save_order",
+        "alias": null,
+        "line": 2,
+        "level": 0
+      },
+      {
+        "type": "from_import",
+        "module": "notification",
+        "name": "send_notification",
+        "alias": null,
+        "line": 3,
+        "level": 0
+      }
+    ],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py",
+    "imports": [],
+    "classes": [],
+    "functions": [
+      {
+        "name": "send_notification",
+        "line": 1,
+        "arguments": [
+          "customer"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "print",
+        "called_from": "send_notification",
+        "called_from_line": 1,
+        "called_from_class": null,
+        "line": 2,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py",
+    "imports": [],
+    "classes": [],
+    "functions": [
+      {
+        "name": "process_payment",
+        "line": 1,
+        "arguments": [
+          "customer"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "print",
+        "called_from": "process_payment",
+        "called_from_line": 1,
+        "called_from_class": null,
+        "line": 2,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py",
+    "imports": [],
+    "classes": [],
+    "functions": [
+      {
+        "name": "save_order",
+        "line": 1,
+        "arguments": [
+          "customer",
+          "product"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "print",
+        "called_from": "save_order",
+        "called_from_line": 1,
+        "called_from_class": null,
+        "line": 2,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py",
+    "imports": [],
+    "classes": [],
+    "functions": [
+      {
+        "name": "notify_user",
+        "line": 1,
+        "arguments": [
+          "user",
+          "task"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "print",
+        "called_from": "notify_user",
+        "called_from_line": 1,
+        "called_from_class": null,
+        "line": 2,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+    "imports": [
+      "database",
+      "notification"
+    ],
+    "classes": [],
+    "functions": [
+      {
+        "name": "create_task",
+        "line": 5,
+        "arguments": [
+          "user",
+          "task"
+        ],
+        "class": null
+      },
+      {
+        "name": "delete_task",
+        "line": 10,
+        "arguments": [
+          "task_id"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "save_task",
+        "called_from": "create_task",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 6,
+        "call_type": "direct",
+        "expression": "save_task",
+        "receiver": null
+      },
+      {
+        "name": "notify_user",
+        "called_from": "create_task",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 7,
+        "call_type": "direct",
+        "expression": "notify_user",
+        "receiver": null
+      },
+      {
+        "name": "print",
+        "called_from": "delete_task",
+        "called_from_line": 10,
+        "called_from_class": null,
+        "line": 11,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [
+      {
+        "type": "from_import",
+        "module": "database",
+        "name": "save_task",
+        "alias": null,
+        "line": 1,
+        "level": 0
+      },
+      {
+        "type": "from_import",
+        "module": "notification",
+        "name": "notify_user",
+        "alias": null,
+        "line": 2,
+        "level": 0
+      }
+    ],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py",
+    "imports": [],
+    "classes": [],
+    "functions": [
+      {
+        "name": "save_task",
+        "line": 1,
+        "arguments": [
+          "user",
+          "task"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "print",
+        "called_from": "save_task",
+        "called_from_line": 1,
+        "called_from_class": null,
+        "line": 2,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
+    "imports": [
+      "user_service",
+      "database"
+    ],
+    "classes": [],
+    "functions": [
+      {
+        "name": "authenticate_user",
+        "line": 5,
+        "arguments": [
+          "username",
+          "password"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_user",
+        "called_from": "authenticate_user",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 6,
+        "call_type": "direct",
+        "expression": "get_user",
+        "receiver": null
+      },
+      {
+        "name": "save_login",
+        "called_from": "authenticate_user",
+        "called_from_line": 5,
+        "called_from_class": null,
+        "line": 9,
+        "call_type": "direct",
+        "expression": "save_login",
+        "receiver": null
+      }
+    ],
+    "import_details": [
+      {
+        "type": "from_import",
+        "module": "user_service",
+        "name": "get_user",
+        "alias": null,
+        "line": 1,
+        "level": 0
+      },
+      {
+        "type": "from_import",
+        "module": "database",
+        "name": "save_login",
+        "alias": null,
+        "line": 2,
+        "level": 0
+      }
+    ],
+    "instantiations": [
+      {
+        "variable": "user",
+        "class_name": "get_user",
+        "line": 6,
+        "scope_function": "authenticate_user",
+        "scope_class": null
+      }
+    ],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py",
+    "imports": [
+      "database"
+    ],
+    "classes": [],
+    "functions": [
+      {
+        "name": "get_user",
+        "line": 4,
+        "arguments": [
+          "username"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "find_user",
+        "called_from": "get_user",
+        "called_from_line": 4,
+        "called_from_class": null,
+        "line": 5,
+        "call_type": "direct",
+        "expression": "find_user",
+        "receiver": null
+      }
+    ],
+    "import_details": [
+      {
+        "type": "from_import",
+        "module": "database",
+        "name": "find_user",
+        "alias": null,
+        "line": 1,
+        "level": 0
+      }
+    ],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  },
+  {
+    "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+    "imports": [],
+    "classes": [],
+    "functions": [
+      {
+        "name": "find_user",
+        "line": 1,
+        "arguments": [
+          "username"
+        ],
+        "class": null
+      },
+      {
+        "name": "save_login",
+        "line": 9,
+        "arguments": [
+          "username"
+        ],
+        "class": null
+      }
+    ],
+    "calls": [
+      {
+        "name": "print",
+        "called_from": "find_user",
+        "called_from_line": 1,
+        "called_from_class": null,
+        "line": 2,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      },
+      {
+        "name": "print",
+        "called_from": "save_login",
+        "called_from_line": 9,
+        "called_from_class": null,
+        "line": 10,
+        "call_type": "direct",
+        "expression": "print",
+        "receiver": null
+      }
+    ],
+    "import_details": [],
+    "instantiations": [],
+    "language": "python",
+    "inheritance": [],
+    "implementations": [],
+    "interfaces": []
+  }
+]

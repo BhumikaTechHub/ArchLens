@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/test.js",
+      "type": "file",
+      "language": "javascript",
+      "label": "test.js",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/test.js",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/workflows.not/publish-release.js",
+      "type": "file",
+      "language": "javascript",
+      "label": "publish-release.js",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/workflows.not/publish-release.js",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/workflows.not/assign-milestones.js",
+      "type": "file",
+      "language": "javascript",
+      "label": "assign-milestones.js",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/workflows.not/assign-milestones.js",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/actions/test-action/index.js",
+      "type": "file",
+      "language": "javascript",
+      "label": "index.js",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/imported_repositories/repositories/gh_zpqrtbnk_test-repo/.github/actions/test-action/index.js",
+      "file_category": "other"
+    }
+  ],
+  "edges": [],
+  "unresolved_relationships": [],
+  "unresolved_call_details": [],
+  "call_resolution": {
+    "resolved_calls": 0,
+    "unresolved_calls": 0,
+    "unresolved_reasons": {},
+    "method": "Conservative same-file, class-scope, and imported-symbol resolution"
+  }
+}

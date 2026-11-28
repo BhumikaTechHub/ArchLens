@@ -1,0 +1,20 @@
+{
+  "repository_id": "gh_akash-goyal-github_inventory-management-system",
+  "owner": "Akash-goyal-github",
+  "repository_name": "Inventory-Management-System",
+  "source_url": "https://github.com/Akash-goyal-github/Inventory-Management-System.git",
+  "local_path": "imported_repositories/repositories/gh_akash-goyal-github_inventory-management-system",
+  "status": "ready",
+  "commit": "256ebe9d834c690e2d1c639dfefd00df6f3c408b",
+  "imported_at": "2026-11-23T20:02:48.425906+00:00",
+  "analyzed_files": 56,
+  "language_counts": {
+    "java": 18,
+    "javascript": 1,
+    "typescript": 37
+  },
+  "parse_errors": 56,
+  "chunks": 56,
+  "graph_nodes": 56,
+  "graph_edges": 0
+}

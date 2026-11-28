@@ -11,7 +11,16 @@ from analyzer.create_code_chunks import create_chunks
 from analyzer.index_code import index_repository
 from backend.change_impact import analyze_change_impact
 import re
-import json 
+import json
+import logging
+import os
+from backend.live_monitor import live_monitor
+from backend.architecture_evolution import (
+    get_change_history,
+    get_latest_change,
+    load_previous_snapshot,
+)
+from backend.watchdog_service import RepositoryWatcher
 import shutil
 
 from analyzer.architecture_metrics import (
@@ -21,6 +30,19 @@ from analyzer.architecture_metrics import (
 from analyzer.architecture_rules import (
     analyze_architecture_rules,
 )
+
+from fastapi import HTTPException
+from pydantic import BaseModel
+
+class WatchRepositoryRequest(BaseModel):
+    repository: str
+    path: str
+
+
+class WatchRequest(BaseModel):
+    repository: str
+    path: str
+
 app = FastAPI(
     title="ArchLens API",
     description="AI-powered software architecture and knowledge explorer",
@@ -44,6 +66,30 @@ IMPORTED_GRAPH_DIR = (
     BASE_DIR / "imported_repositories" / "generated"
 )
 
+logger = logging.getLogger(__name__)
+
+repository_watchers = {}
+
+def handle_repository_change(repository_name: str):
+    """
+    Called after repository files stop changing.
+
+    For now, this logs the event.
+    Next, connect this function to the existing
+    repository analysis and indexing pipeline.
+    """
+
+    logger.info(
+        "ArchLens detected changes in repository: %s",
+        repository_name
+    )
+
+    # TODO:
+    # 1. Run existing repository analysis.
+    # 2. Rebuild architecture graph.
+    # 3. Regenerate code chunks.
+    # 4. Update ChromaDB index.
+    # 5. Refresh guardrail evaluation.
 
 def load_repository_graph(repository: str):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", repository):
@@ -485,3 +531,103 @@ def get_architecture_dashboard(repository: str):
             status_code=422,
             detail=f"Unable to analyze architecture graph: {exc}",
         ) from exc
+
+
+@app.on_event("shutdown")
+def stop_repository_watchers():
+
+    for watcher in repository_watchers.values():
+        watcher.stop()
+
+    repository_watchers.clear()
+
+
+
+
+
+@app.post("/watch/start")
+def start_watch(request: WatchRequest):
+
+    try:
+
+        result = live_monitor.watch_repository(
+            request.repository,
+            request.path
+        )
+
+        return {
+            "status": result,
+            "repository": request.repository
+        }
+
+    except Exception as error:
+
+        return {
+            "status": "error",
+            "message": str(error)
+        }
+
+
+@app.post("/watch/stop/{repository}")
+def stop_watch(repository: str):
+
+    stopped = live_monitor.stop_repository(repository)
+
+    return {
+        "status": "stopped" if stopped else "not_watching",
+        "repository": repository
+    }
+
+
+@app.get("/watch/status")
+def watch_status():
+
+    return live_monitor.get_status()
+
+
+@app.get("/watch/events")
+def watch_events():
+
+    return {
+        "events": live_monitor.get_events()
+    }
+
+
+@app.get("/watch/analysis-status")
+def watch_analysis_status():
+    return {
+        "repositories": live_monitor.get_analysis_status()
+    }
+
+
+@app.get("/architecture/{repository}/snapshot")
+def get_architecture_snapshot(repository: str):
+    snapshot = load_previous_snapshot(repository)
+    if snapshot is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No snapshot found for repository: {repository}",
+        )
+    return {
+        "repository": repository,
+        "snapshot": snapshot,
+    }
+
+
+@app.get("/architecture/{repository}/changes/latest")
+def get_latest_architecture_changes(repository: str):
+    latest = get_latest_change(repository)
+    if latest is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No change reports found for repository: {repository}",
+        )
+    return latest
+
+
+@app.get("/architecture/{repository}/history")
+def get_architecture_history(repository: str):
+    return {
+        "repository": repository,
+        "history": get_change_history(repository),
+    }
