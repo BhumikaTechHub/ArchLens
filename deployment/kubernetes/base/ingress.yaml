@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: archlens
+  namespace: archlens
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - archlens.local
+      secretName: archlens-tls
+  rules:
+    - host: archlens.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: archlens-api
+                port:
+                  name: http

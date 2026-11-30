@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: archlens-api
+  namespace: archlens
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: archlens-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: archlens-api
+    spec:
+      containers:
+        - name: api
+          image: archlens-api:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: archlens-config
+            - secretRef:
+                name: archlens-backend
+                optional: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: archlens-api
+  namespace: archlens
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: archlens-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
