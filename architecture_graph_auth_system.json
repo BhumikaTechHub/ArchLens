@@ -1,101 +1,629 @@
 {
   "nodes": [
     {
-      "id": "file:evaluation/demo_repos/auth_system/auth_service.py",
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
       "type": "file",
-      "label": "auth_service.py"
+      "language": "python",
+      "label": "watch_test.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "file_category": "other"
     },
     {
-      "id": "file:evaluation/demo_repos/auth_system/user_service.py",
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
       "type": "file",
-      "label": "user_service.py"
+      "language": "python",
+      "label": "order_service.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "file_category": "other"
     },
     {
-      "id": "file:evaluation/demo_repos/auth_system/database.py",
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py",
       "type": "file",
-      "label": "database.py"
+      "language": "python",
+      "label": "notification.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py",
+      "file_category": "other"
     },
     {
-      "id": "module:user_service",
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py",
+      "type": "file",
+      "language": "python",
+      "label": "payment.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py",
+      "type": "file",
+      "language": "python",
+      "label": "database.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py",
+      "type": "file",
+      "language": "python",
+      "label": "notification.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "type": "file",
+      "language": "python",
+      "label": "task_service.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py",
+      "type": "file",
+      "language": "python",
+      "label": "database.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
+      "type": "file",
+      "language": "python",
+      "label": "auth_service.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py",
+      "type": "file",
+      "language": "python",
+      "label": "user_service.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py",
+      "file_category": "other"
+    },
+    {
+      "id": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "type": "file",
+      "language": "python",
+      "label": "database.py",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "file_category": "other"
+    },
+    {
+      "id": "module:time",
       "type": "module",
-      "label": "user_service"
+      "label": "time",
+      "file": ""
+    },
+    {
+      "id": "module:datetime",
+      "type": "module",
+      "label": "datetime",
+      "file": ""
+    },
+    {
+      "id": "module:payment",
+      "type": "module",
+      "label": "payment",
+      "file": ""
     },
     {
       "id": "module:database",
       "type": "module",
-      "label": "database"
+      "label": "database",
+      "file": ""
     },
     {
-      "id": "function:evaluation/demo_repos/auth_system/auth_service.py:authenticate_user",
-      "type": "function",
-      "label": "authenticate_user"
+      "id": "module:notification",
+      "type": "module",
+      "label": "notification",
+      "file": ""
     },
     {
-      "id": "function:evaluation/demo_repos/auth_system/user_service.py:get_user",
-      "type": "function",
-      "label": "get_user"
+      "id": "module:user_service",
+      "type": "module",
+      "label": "user_service",
+      "file": ""
     },
     {
-      "id": "function:evaluation/demo_repos/auth_system/database.py:find_user",
-      "type": "function",
-      "label": "find_user"
+      "id": "class:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py:OrderDiscountService:21",
+      "type": "class",
+      "language": "python",
+      "label": "OrderDiscountService",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 21,
+      "file_category": "other"
     },
     {
-      "id": "function:evaluation/demo_repos/auth_system/database.py:save_login",
+      "id": "class:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py:OrderService:6",
+      "type": "class",
+      "language": "python",
+      "label": "OrderService",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "line": 6,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py:watch_test:5",
       "type": "function",
-      "label": "save_login"
+      "language": "python",
+      "label": "watch_test",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 5,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py:apply_discount:22",
+      "type": "function",
+      "language": "python",
+      "label": "apply_discount",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 22,
+      "class": "OrderDiscountService",
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py:create_order:8",
+      "type": "function",
+      "language": "python",
+      "label": "create_order",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "line": 8,
+      "class": "OrderService",
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py:cancel_order:14",
+      "type": "function",
+      "language": "python",
+      "label": "cancel_order",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "line": 14,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py:send_notification:1",
+      "type": "function",
+      "language": "python",
+      "label": "send_notification",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py",
+      "line": 1,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py:process_payment:1",
+      "type": "function",
+      "language": "python",
+      "label": "process_payment",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py",
+      "line": 1,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py:save_order:1",
+      "type": "function",
+      "language": "python",
+      "label": "save_order",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py",
+      "line": 1,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py:notify_user:1",
+      "type": "function",
+      "language": "python",
+      "label": "notify_user",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py",
+      "line": 1,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py:create_task:5",
+      "type": "function",
+      "language": "python",
+      "label": "create_task",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "line": 5,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py:delete_task:10",
+      "type": "function",
+      "language": "python",
+      "label": "delete_task",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "line": 10,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py:save_task:1",
+      "type": "function",
+      "language": "python",
+      "label": "save_task",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py",
+      "line": 1,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py:authenticate_user:5",
+      "type": "function",
+      "language": "python",
+      "label": "authenticate_user",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
+      "line": 5,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py:get_user:5",
+      "type": "function",
+      "language": "python",
+      "label": "get_user",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py",
+      "line": 5,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py:find_user:1",
+      "type": "function",
+      "language": "python",
+      "label": "find_user",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "line": 1,
+      "class": null,
+      "file_category": "other"
+    },
+    {
+      "id": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py:save_login:9",
+      "type": "function",
+      "language": "python",
+      "label": "save_login",
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "line": 9,
+      "class": null,
+      "file_category": "other"
     }
   ],
   "edges": [
     {
-      "source": "file:evaluation/demo_repos/auth_system/auth_service.py",
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "target": "module:time",
+      "relationship": "imports"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "target": "module:datetime",
+      "relationship": "imports"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "target": "module:payment",
+      "relationship": "imports"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "target": "module:database",
+      "relationship": "imports"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "target": "module:notification",
+      "relationship": "imports"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "target": "module:database",
+      "relationship": "imports"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "target": "module:notification",
+      "relationship": "imports"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
       "target": "module:user_service",
       "relationship": "imports"
     },
     {
-      "source": "file:evaluation/demo_repos/auth_system/auth_service.py",
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
       "target": "module:database",
       "relationship": "imports"
     },
     {
-      "source": "file:evaluation/demo_repos/auth_system/user_service.py",
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py",
       "target": "module:database",
       "relationship": "imports"
     },
     {
-      "source": "file:evaluation/demo_repos/auth_system/auth_service.py",
-      "target": "function:evaluation/demo_repos/auth_system/auth_service.py:authenticate_user",
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "target": "class:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py:OrderDiscountService:21",
       "relationship": "contains"
     },
     {
-      "source": "file:evaluation/demo_repos/auth_system/user_service.py",
-      "target": "function:evaluation/demo_repos/auth_system/user_service.py:get_user",
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "target": "class:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py:OrderService:6",
       "relationship": "contains"
     },
     {
-      "source": "file:evaluation/demo_repos/auth_system/database.py",
-      "target": "function:evaluation/demo_repos/auth_system/database.py:find_user",
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py:watch_test:5",
       "relationship": "contains"
     },
     {
-      "source": "file:evaluation/demo_repos/auth_system/database.py",
-      "target": "function:evaluation/demo_repos/auth_system/database.py:save_login",
+      "source": "class:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py:OrderDiscountService:21",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py:apply_discount:22",
       "relationship": "contains"
     },
     {
-      "source": "function:evaluation/demo_repos/auth_system/auth_service.py:authenticate_user",
-      "target": "function:evaluation/demo_repos/auth_system/user_service.py:get_user",
-      "relationship": "calls"
+      "source": "class:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py:OrderService:6",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py:create_order:8",
+      "relationship": "contains"
     },
     {
-      "source": "function:evaluation/demo_repos/auth_system/auth_service.py:authenticate_user",
-      "target": "function:evaluation/demo_repos/auth_system/database.py:save_login",
-      "relationship": "calls"
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py:cancel_order:14",
+      "relationship": "contains"
     },
     {
-      "source": "function:evaluation/demo_repos/auth_system/user_service.py:get_user",
-      "target": "function:evaluation/demo_repos/auth_system/database.py:find_user",
-      "relationship": "calls"
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py:send_notification:1",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py:process_payment:1",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py:save_order:1",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py:notify_user:1",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py:create_task:5",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py:delete_task:10",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py:save_task:1",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py:authenticate_user:5",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py:get_user:5",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py:find_user:1",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "target": "function:/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py:save_login:9",
+      "relationship": "contains"
     }
-  ]
+  ],
+  "unresolved_relationships": [],
+  "unresolved_call_details": [
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 6,
+      "caller": "watch_test",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 8,
+      "caller": "watch_test",
+      "expression": "datetime.now",
+      "target": "now",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 9,
+      "caller": "watch_test",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 12,
+      "caller": "watch_test",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 17,
+      "caller": null,
+      "expression": "watch_test",
+      "target": "watch_test",
+      "reason": "missing_caller"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/watch_test.py",
+      "line": 18,
+      "caller": null,
+      "expression": "print",
+      "target": "print",
+      "reason": "missing_caller"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "line": 9,
+      "caller": "create_order",
+      "expression": "save_order",
+      "target": "save_order",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "line": 10,
+      "caller": "create_order",
+      "expression": "process_payment",
+      "target": "process_payment",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "line": 11,
+      "caller": "create_order",
+      "expression": "send_notification",
+      "target": "send_notification",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/order_service.py",
+      "line": 15,
+      "caller": "cancel_order",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/notification.py",
+      "line": 2,
+      "caller": "send_notification",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/payment.py",
+      "line": 2,
+      "caller": "process_payment",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/ecommerce/database.py",
+      "line": 2,
+      "caller": "save_order",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/notification.py",
+      "line": 2,
+      "caller": "notify_user",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "line": 6,
+      "caller": "create_task",
+      "expression": "save_task",
+      "target": "save_task",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "line": 7,
+      "caller": "create_task",
+      "expression": "notify_user",
+      "target": "notify_user",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/task_service.py",
+      "line": 11,
+      "caller": "delete_task",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/task_manager/database.py",
+      "line": 2,
+      "caller": "save_task",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
+      "line": 6,
+      "caller": "authenticate_user",
+      "expression": "get_user",
+      "target": "get_user",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/auth_service.py",
+      "line": 9,
+      "caller": "authenticate_user",
+      "expression": "save_login",
+      "target": "save_login",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/user_service.py",
+      "line": 6,
+      "caller": "get_user",
+      "expression": "find_user",
+      "target": "find_user",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "line": 2,
+      "caller": "find_user",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    },
+    {
+      "file": "/home/vboxuser/Documents/old archlens/ArchLens-main/evaluation/demo_repos/auth_system/database.py",
+      "line": 10,
+      "caller": "save_login",
+      "expression": "print",
+      "target": "print",
+      "reason": "target_not_found"
+    }
+  ],
+  "call_resolution": {
+    "resolved_calls": 0,
+    "unresolved_calls": 23,
+    "unresolved_reasons": {
+      "target_not_found": 21,
+      "missing_caller": 2
+    },
+    "method": "Conservative same-file, class-scope, and imported-symbol resolution"
+  }
 }

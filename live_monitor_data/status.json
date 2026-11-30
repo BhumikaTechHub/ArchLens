@@ -1,6 +1,7 @@
 {
     "watching": [
+        "auth_system",
         "ecommerce"
     ],
-    "count": 1
+    "count": 2
 }
