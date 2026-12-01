@@ -60,7 +60,7 @@ object AppPermissions {
 
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val backendUrl: String = "http://127.0.0.1:8000/",
+    val backendUrl: String = "https://archlens-6dxl.onrender.com/",
     val role: AppRole = AppRole.DEVELOPER,
     val activeComponents: Map<String, String> = emptyMap()
 )

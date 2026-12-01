@@ -1,6 +1,6 @@
 # ArchLens Android
 
-Native Kotlin + Jetpack Compose client for the existing ArchLens FastAPI service.
+Native Kotlin + Jetpack Compose client for the ArchLens FastAPI service.
 
 ## Current slice
 
@@ -8,7 +8,7 @@ Native Kotlin + Jetpack Compose client for the existing ArchLens FastAPI service
 - Navigation for dashboard, repositories, architecture explorer, findings, AI assistant, and settings.
 - System, light, and dark appearance modes persisted with Preferences DataStore and applied immediately.
 - Hilt dependency injection and a Retrofit/OkHttp probe for the FastAPI `/openapi.json` endpoint.
-- Configurable backend URL, defaulting to `http://127.0.0.1:8000/` with ADB reverse port forwarding.
+- Configurable backend URL, defaulting to the live Render deployment (`https://archlens-6dxl.onrender.com/`), with local development fallback (`http://127.0.0.1:8000/`) via ADB reverse port forwarding.
 - Empty states rather than fabricated repository metrics, findings, graph nodes, or AI answers.
 
 The live FastAPI OpenAPI contract is inspected for repository import, dashboard,
@@ -17,27 +17,24 @@ notification server routes are documented below and are not assumed to exist.
 
 ## Open in Android Studio
 
-Open this folder as a Gradle project, let Android Studio sync, and run the `app` configuration on an emulator. The project uses Java 17, min SDK 26, compile SDK 35, and application ID `com.archlens.app`.
+Open this folder as a Gradle project, let Android Studio sync, and run the `app` configuration on an emulator or physical device. The project uses Java 17, min SDK 26, compile SDK 35, and application ID `com.archlens.app`.
 
 The checked-in Gradle 8.9 wrapper can build the debug APK with
 `.\gradlew.bat :app:assembleDebug` from PowerShell.
 
-## Backend boundary
+## Backend & Deployment
 
-The Ubuntu backend remains outside this project. The Android app keeps
-`127.0.0.1:8000/` as its development URL and supports ADB reverse port
-forwarding. Use HTTPS for a remote backend.
+The FastAPI backend (`main` branch) is containerized with Docker (`python:3.12-slim` with `git` and `watchdog` dependencies) and supports dynamic `$PORT` binding for cloud hosts while defaulting to port `8000` locally.
 
-## Kubernetes preparation
+- **Production / Cloud (Render):** Deployed at `https://archlens-6dxl.onrender.com` (interactive Swagger docs at `https://archlens-6dxl.onrender.com/docs`). Because Render's free tier spins down after 15 minutes of inactivity, the first request after an idle period may take 30–60 seconds to wake up.
+- **Local Kubernetes (Minikube):** Deployed via `k8s-archlens.yaml` (`Deployment` + `ClusterIP` `Service` on port `8000`) and exposed locally with `kubectl port-forward --address 0.0.0.0 service/archlens-api 8000:8000`.
+- **Local Development Fallback:** If pointing the Android app to a local backend (`http://127.0.0.1:8000/`), run `adb reverse tcp:8000 tcp:8000` and ensure cleartext traffic is permitted for localhost in `network_security_config.xml`.
 
-An opt-in deployment scaffold is in [`deployment/`](./deployment/README.md).
-It leaves the working Ubuntu VM untouched and uses example configuration until
-the FastAPI source, OpenAPI contract, worker entrypoint, and persistence
-requirements are available. It is not production-ready.
+An opt-in deployment scaffold is also maintained in [`deployment/`](./deployment/README.md).
 
 ## Roles, notifications, and guardrails
 
-The Android app now persists a `DEVELOPER` or `ENGINEERING_MANAGER` role in
+The Android app persists a `DEVELOPER` or `ENGINEERING_MANAGER` role in
 DataStore and applies a central `AppPermissions` policy to role-appropriate UI
 actions. This is an app UX role and is not authentication or authorization.
 Backend operations must enforce roles independently with authenticated server
@@ -95,41 +92,3 @@ Suggested guardrail request JSON:
   "enabled": true
 }
 ```
-
-Suggested guardrail response JSON:
-
-```json
-{
-  "id": "guardrail-uuid",
-  "name": "Maximum order-service coupling",
-  "rule": "MAX_COMPONENT_COUPLING",
-  "description": "The order service must remain below the configured coupling threshold.",
-  "repository": "ecommerce",
-  "source_module": "order_service",
-  "target_module": null,
-  "threshold": 5,
-  "severity": "HIGH",
-  "enabled": true
-}
-```
-
-Suggested notification response JSON:
-
-```json
-{
-  "id": "notification-uuid",
-  "title": "Circular dependency detected",
-  "description": "A cycle violates the repository guardrail.",
-  "severity": "CRITICAL",
-  "timestamp": "2026-11-24T02:00:00Z",
-  "repository": "auth_system",
-  "related_component": "auth_service",
-  "destination": "guardrails",
-  "is_read": false
-}
-```
-
-Backend persistence should include authenticated principal/role mappings,
-guardrail policies, repository/module scope, violations, notification events,
-read state, and optional push-device registrations. Manager mutation endpoints
-must enforce server-side role checks; Android role hiding alone is not secure.

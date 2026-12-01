@@ -875,7 +875,7 @@ fun SettingsScreen(
             singleLine = true,
             shape = RoundedCornerShape(14.dp),
             label = { Text("API base URL") },
-            supportingText = { Text("Development default: http://127.0.0.1:8000/") },
+            supportingText = { Text("Development default: https://archlens-6dxl.onrender.com/") },
             isError = urlError != null
         )
         urlError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
