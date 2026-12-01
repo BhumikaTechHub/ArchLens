@@ -25,7 +25,7 @@ COLLECTION_NAME = "archlens_code"
 
 VECTOR_DB_FOLDER = "vector_db"
 
-TOP_K = 4
+TOP_K = 8
 
 ALLOWED_REPOSITORIES = {
     "ecommerce",
@@ -841,7 +841,7 @@ ANSWER:
             "stream": False,
             "options": {
                 "temperature": 0,
-                "num_predict": 120
+                "num_predict": 350
             }
         },
         timeout=300
