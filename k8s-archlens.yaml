@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: archlens-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: archlens-api
+  template:
+    metadata:
+      labels:
+        app: archlens-api
+    spec:
+      containers:
+        - name: archlens-api
+          image: archlens-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: archlens-api
+spec:
+  type: ClusterIP
+  selector:
+    app: archlens-api
+  ports:
+    - port: 8000
+      targetPort: 8000

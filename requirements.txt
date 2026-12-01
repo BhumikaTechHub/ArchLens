@@ -3,3 +3,4 @@ uvicorn
 chromadb
 requests
 GitPython
+watchdog
