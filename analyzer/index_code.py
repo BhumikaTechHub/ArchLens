@@ -8,11 +8,8 @@ import chromadb
 # ============================================================
 # CONFIGURATION
 # ============================================================
+OLLAMA_URL = (os.getenv("OLLAMA_URL") or os.getenv("OLLAMA_BASE_URL") or "http://localhost:11434").rstrip("/")
 
-OLLAMA_URL = os.getenv(
-    "OLLAMA_URL",
-    "http://localhost:11434"
-)
 EMBEDDING_MODEL = "nomic-embed-text"
 COLLECTION_NAME = "archlens_code"
 BASE_DIR = os.path.dirname(
