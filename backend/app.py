@@ -33,7 +33,7 @@ from analyzer.architecture_rules import (
 
 from fastapi import HTTPException
 from pydantic import BaseModel
-
+from typing import Optional
 class WatchRepositoryRequest(BaseModel):
     repository: str
     path: Optional[str] = None
@@ -41,7 +41,8 @@ class WatchRepositoryRequest(BaseModel):
 
 class WatchRequest(BaseModel):
     repository: str
-    path: str
+    path: Optional[str] = None
+
 
 app = FastAPI(
     title="ArchLens API",
