@@ -36,7 +36,7 @@ from pydantic import BaseModel
 
 class WatchRepositoryRequest(BaseModel):
     repository: str
-    path: str
+    path: Optional[str] = None
 
 
 class WatchRequest(BaseModel):
@@ -90,6 +90,48 @@ def handle_repository_change(repository_name: str):
     # 3. Regenerate code chunks.
     # 4. Update ChromaDB index.
     # 5. Refresh guardrail evaluation.
+
+
+def resolve_watch_path(repository: str, custom_path: Optional[str] = None) -> str:
+    repo = validate_repository_name(repository)
+
+    if custom_path and custom_path.strip():
+        candidate = Path(custom_path.strip())
+        if not candidate.is_absolute():
+            candidate = BASE_DIR / candidate
+    elif repo.startswith("gh_"):
+        candidate = BASE_DIR / "imported_repositories" / "repositories" / repo
+    else:
+        candidate = BASE_DIR / "evaluation" / "demo_repos" / repo
+
+    if not candidate.exists():
+        raise HTTPException(
+            status_code=404,
+            detail=f"Repository directory not found on server: {candidate}",
+        )
+
+    return str(candidate.resolve())
+
+
+
+def validate_repository_name(repository: str) -> str:
+    repo = repository.strip()
+    if not repo or repo in {".", ".."} or not re.fullmatch(r"[A-Za-z0-9_.-]+", repo):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid repository name.",
+        )
+    return repo
+
+
+
+
+
+
+
+
+
+
 
 def load_repository_graph(repository: str):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", repository):
@@ -545,27 +587,39 @@ def stop_repository_watchers():
 
 
 
+
 @app.post("/watch/start")
 def start_watch(request: WatchRequest):
+    repo = validate_repository_name(request.repository)
+    watch_path = resolve_watch_path(repo, request.path)
+
+    # Stop any other watched repositories so only the selected repo is watched.
+    current_status = live_monitor.get_status()
+    for active_repo in list(current_status.get("watching", [])):
+        if active_repo != repo:
+            live_monitor.stop_repository(active_repo)
 
     try:
-
-        result = live_monitor.watch_repository(
-            request.repository,
-            request.path
-        )
-
+        result = live_monitor.watch_repository(repo, watch_path)
         return {
             "status": result,
-            "repository": request.repository
+            "repository": repo,
+            "path": watch_path,
         }
-
     except Exception as error:
+        raise HTTPException(status_code=500, detail=str(error))
 
-        return {
-            "status": "error",
-            "message": str(error)
-        }
+
+
+
+
+
+
+
+
+
+
+
 
 
 @app.post("/watch/stop/{repository}")
